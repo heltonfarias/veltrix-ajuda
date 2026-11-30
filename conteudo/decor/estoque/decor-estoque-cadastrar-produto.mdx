@@ -1,0 +1,62 @@
+---
+id: decor-estoque-cadastrar-produto
+titulo: "Cadastrar um produto"
+resumo: "Crie ou edite um produto, com preço, custos, NCM, produto associado e imagens."
+tipo: procedimento
+produto: [decor]
+modulo: estoque
+atividade: produtos
+features: [decor.comercial.produtos]
+perfis: [estoque, vendedor]
+tags: []
+relacionados: [decor-estoque-como-funciona-o-estoque]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 6
+---
+
+## Antes de começar
+
+- Permissão necessária: **Produtos › Criar** para cadastrar, **Editar** para alterar e subir imagens, e **Excluir** para apagar. A tela mostra os botões a todos, mas o sistema recusa quem não tem a permissão.
+
+## Para cadastrar
+
+1. Abra **Estoque › Produtos** e clique em **Novo Produto**.
+2. **Identificação:**
+   - **Código** (até 20 caracteres). Ele **não pode ser alterado depois de salvo**.
+   - **Descrição** (até 40 caracteres).
+   - **Unidade** (como UN, M2 ou ML), **Tipo** (**Produto**, **Componente** ou **Serviço**) e **Grupo / Tipo de produto**.
+3. **Origem e controle:** escolha a **Origem da mercadoria**, se **Controla estoque** (**Sim** ou **Não**), a **Fabricação** (**Própria** ou **Terceiro**) e a **Compra específica**. Com **Compra específica** em **Não**, o produto não aparece na consulta de produtos do orçamento.
+4. **Preço e custos:**
+   - **Fórmula de cálculo**: **Qtd × Preço**, **M² × Preço** ou **M linear × Preço**.
+   - **Preço de tabela**, **Preço de custo**, **Margem %** e **Desconto máximo %**. A tela sugere o preço pelo custo e pela margem.
+   - **NCM** com 8 dígitos, só números. É obrigatório para emitir NF-e.
+5. **Produto associado (opcional):** em **Código associado**, busque o produto que deve entrar junto, como a instalação. Preencha **Fabricante**, **Referência** e **Ambiente**. A lupa ao lado da **Referência** abre a **Tabela do fabricante**, onde você escolhe a linha certa.
+6. Clique em **Cadastrar**.
+
+## Para editar ou excluir
+
+- **Editar:** clique no lápis, altere e clique em **Salvar alterações**.
+- **Excluir:** clique na lixeira e confirme em **Confirmar Exclusão**. A ação não pode ser desfeita.
+
+## Para gerenciar as imagens
+
+1. Na linha do produto, clique em **Gerenciar imagens**.
+2. Em **Adicionar Imagens**, escolha o **Tipo** (**Principal**, **Detalhe**, **Ambiente**, **Técnica** ou **Catálogo**), arraste os arquivos ou clique para escolher e clique em **Enviar N imagem(ns)**. Aceita JPEG, PNG, WebP ou GIF, de até 10 MB.
+3. Na **Galeria**, edite o tipo, a ordem, o destaque e se a imagem está ativa, ou remova a imagem.
+
+## O que é importante
+
+- **O produto associado entra sozinho no orçamento**, com o fabricante, a referência e o ambiente informados e os preços da tabela do fabricante.
+- **Remover uma imagem apaga o arquivo** e não pode ser desfeito.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Código de produto já existe" | Use outro código ou procure o produto na lista. |
+| "O produto associado não pode ser o próprio produto" | Escolha outro produto em **Código associado**. |
+| "Formato inválido. Envie JPEG, PNG, WebP ou GIF." | Converta a imagem para um desses formatos. |
+| "Não foi possível salvar o produto. Tente novamente." | Confira os campos obrigatórios (código, descrição e tipo) e tente de novo. |

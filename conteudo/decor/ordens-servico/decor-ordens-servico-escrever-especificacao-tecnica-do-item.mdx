@@ -1,0 +1,59 @@
+---
+id: decor-ordens-servico-escrever-especificacao-tecnica-do-item
+titulo: "Escrever a especificação técnica do item"
+resumo: "Escrever no item da OS tudo o que é preciso para comprar e fazer o produto: medidas, tipo, abertura, acabamento."
+tipo: procedimento
+produto: [decor]
+modulo: ordens-servico
+atividade: consulta
+features: [decor.operacional.ordens-servico.item]
+perfis: [servicos]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 4
+---
+
+Escrever no item da OS tudo o que é preciso para comprar e fazer o produto: medidas, tipo, abertura, acabamento. A especificação segue com o item até o pedido de compra e o protocolo de entrega, e é ali que quem compra e quem produz vão ler.
+
+## Quando usar
+- Depois da medição, quando já se sabe como o produto vai ser feito, e antes de liberar a compra do item.
+- Cortina e persiana só vão para compra depois da medida final. O tecido pode ser liberado antes, pela medida do projeto, quando é preciso garantir o estoque.
+- Costuma ser quem fechou a venda, porque é quem combinou tudo com o cliente.
+
+## Passo a passo
+1. Abra a OS da venda. Em **Itens da OS**, clique no ícone de editar do item.
+
+   ![Itens da OS, com o ícone de editar](./img/escrever-especificacao-tecnica-do-item/01.jpg)
+
+2. Na janela **Editar Item**, vá até **Especificação / Instruções**. O campo já traz o modelo cadastrado, com os campos a preencher separados por **//**.
+
+   ![Especificação / Instruções com o modelo](./img/escrever-especificacao-tecnica-do-item/02.jpg)
+
+3. Preencha cada campo do modelo. No exemplo de uma cortina: o cortineiro, o tipo (wave, franzido), a medida final, a abertura, a bainha, o trilho e o fechamento. Se o item tem mais de uma peça, escreva uma linha para cada.
+4. Clique em **Salvar**.
+5. Para conferir, clique na linha do item. O painel do item mostra a **ESPECIFICAÇÃO** e a **ORIGEM**: o orçamento e o item do orçamento de onde ele veio. Para mudar, clique em **Editar**.
+
+   ![Painel do item com a especificação](./img/escrever-especificacao-tecnica-do-item/03.jpg)
+
+## O que é importante
+- **É a especificação que vai adiante.** Tudo o que se escreve nela é carregado ao longo do processo. No **Painel de Compras**, ela aparece embaixo da descrição do item.
+- **A correção é na OS, enquanto o pedido de compra não foi liberado.** A especificação pode ser alterada na OS e é levada para o pedido de compra. Com todos os itens liberados para compra, a OS fica **Fechada** e não pode mais ser editada ([Liberar os itens da OS para compra](/decor/ordens-servico/liberar-compras/)).
+
+## Boas práticas
+- **O que compras precisa ver vai na especificação, e não na observação da venda.** Quem compra trabalha pelo **Painel de Compras**, por fornecedor, sem abrir venda por venda. Uma particularidade escrita só na venda não chega à compra.
+- **Preencha todos os campos do modelo.** O modelo reúne tudo o que é preciso para fazer a peça.
+
+## Perguntas frequentes
+- **Descobri um detalhe depois de fechar a venda. Preciso reabrir a venda?** Não. Corrija a especificação na OS, enquanto o pedido de compra não foi liberado.
+- **A cor ou a quantidade ficaram erradas na venda. Onde corrijo?** Na mesma janela **Editar Item**, nos campos **Cor** e **Quantidade**.
+- **Cliquei em Salvar e a janela não fechou. O que houve?** Veja se aparece o aviso **Insira um valor válido** no **Valor Unitário**. Deixe o valor com duas casas decimais (no exemplo, 444,92) e salve de novo.
+
+## Veja também
+
+- **Antes:** [Registrar a medição e liberar a OS](/decor/fluxos/agendar-e-registrar-medicao/): a medida final já é conhecida.
+- **Depois:** [Atualizar a data fim da OS](/decor/ordens-servico/atualizar-data-fim-da-os/): o prazo real fica registrado na OS.
+- **Depois:** [Preparar a OS e liberar as compras](/decor/ordens-servico/liberar-compras/): com a especificação pronta, o item é liberado para compra.

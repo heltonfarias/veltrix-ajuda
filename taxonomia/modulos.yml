@@ -81,6 +81,55 @@ decor:
     icone: users
   tabela-precos:
     nome: Tabela de preços
-    descricao: Consultar referências, cores e preços de venda por fabricante.
+    descricao: Consultar referências, cores e preços de venda por fabricante e importar a tabela de um fabricante.
     icone: tag
     area: Comercial
+  financeiro:
+    nome: Financeiro
+    descricao: Receber e pagar contas, emitir boletos, trabalhar o extrato, conciliar bancos e tirar relatórios.
+    icone: wallet
+    area: Financeiro
+  fiscal:
+    nome: Fiscal
+    descricao: Emitir, corrigir e cancelar notas fiscais, inutilizar numeração e lançar a entrada de notas recebidas.
+    icone: file-text
+    area: Fiscal
+  carteira:
+    nome: Carteira
+    descricao: Acompanhar orçamentos, funil de vendas, metas e resultado por vendedor.
+    icone: briefcase
+    area: Comercial
+  admin:
+    nome: Administração
+    descricao: Acesso ao sistema, usuários, perfis, regras de autorização, fluxos de pós-venda e dados da empresa.
+    icone: settings
+    area: Administração
+  estoque:
+    nome: Estoque
+    descricao: Consultar o saldo, registrar movimentações e transferências, ver reservas e cadastrar locais e produtos.
+    icone: package
+    area: Estoque
+  relatorios:
+    nome: Relatórios
+    descricao: Relatórios comerciais de orçamentos e de ordens de serviço, e o fluxo de caixa.
+    icone: bar-chart-3
+    area: Comercial
+  formularios:
+    nome: Formulários e atendimento
+    descricao: Montar os formulários que o instalador preenche e definir as etapas de cada tipo de atendimento.
+    icone: clipboard-list
+    area: Administração
+  cadastros:
+    nome: Cadastros
+    descricao: Formas de pagamento, produtos e serviços da OS e os cadastros de apoio do comercial.
+    icone: folder
+    area: Comercial
+  ia:
+    nome: Inteligência
+    descricao: Perguntar ao Chat IA sobre os dados e gerar manuais das telas com o Treinamento IA.
+    icone: sparkles
+    area: Inteligência
+  dashboard:
+    nome: Dashboard
+    descricao: Indicadores do dia e atalhos para as telas do seu perfil.
+    icone: layout-dashboard

@@ -1,0 +1,49 @@
+---
+id: decor-ia-usar-o-chat-ia
+titulo: "Fazer perguntas ao Chat IA sobre os dados"
+resumo: "Pergunte em linguagem natural sobre orçamentos, clientes e produtos e receba a resposta em tabela."
+tipo: procedimento
+produto: [decor]
+modulo: ia
+atividade: consulta
+features: [decor.ia.chat]
+perfis: [gestor, vendedor]
+tags: []
+relacionados: [decor-ia-gerar-manual-de-uma-tela]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 1
+---
+
+## Antes de começar
+
+- Permissão necessária: **Chat IA / ERP › Usar**.
+- O Chat IA só consulta. Ele monta uma consulta de leitura nos dados e mostra o resultado.
+- Ele só enxerga os dados que o seu perfil permite ver.
+
+## Passo a passo
+
+1. Abra **Inteligência › Chat IA / ERP**.
+2. Digite a pergunta em **Faça uma pergunta sobre seus dados...** e tecle Enter. Use Shift+Enter para pular a linha. Ou clique numa das sugestões, como "Quais orçamentos foram aprovados este mês?".
+3. Leia a resposta. Valores aparecem em R$ e datas em dia/mês/ano.
+4. Para seguir a conversa, clique numa das sugestões de próxima pergunta ou escreva outra.
+5. Ligue **Modo dev (SQL)** se quiser ver a consulta que a IA gerou.
+6. Para recomeçar, clique em **Limpar histórico**. Ele apaga sem pedir confirmação.
+
+## O que é importante
+
+- **Só consulta.** O sistema aceita apenas leituras (SELECT). Pedidos para alterar ou apagar dados são recusados.
+- **Seja específico.** Diga o período, o vendedor ou o status. "Orçamentos aprovados em outubro" rende mais que "orçamentos".
+- **Confira números importantes na tela do sistema.** A IA pode interpretar a pergunta de um jeito diferente do que você quis.
+- **O botão Refinar ainda é limitado.** Para ajustar uma resposta, escreva uma nova pergunta com o que quer mudar.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nenhum resultado encontrado para sua consulta." | Amplie o período ou tire um filtro da pergunta. |
+| "SQL gerado inválido: ..." | Reformule a pergunta. A consulta gerada não passou na validação. |
+| "Erro ao processar sua pergunta." | Tente de novo. Se persistir, avise o suporte. |
+| Não vejo o item **Chat IA / ERP** no menu | Seu perfil não tem **Chat IA / ERP › Usar**. Peça ao administrador. |

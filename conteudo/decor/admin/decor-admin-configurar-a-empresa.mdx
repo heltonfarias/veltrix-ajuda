@@ -1,0 +1,38 @@
+---
+id: decor-admin-configurar-a-empresa
+titulo: "Configurar os dados da empresa"
+resumo: "Ajuste os dados, o layout do orçamento, multa e juros e o e-mail de envio da empresa."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: empresa
+features: [decor.admin.config-empresa]
+perfis: [administrador]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 9
+---
+
+## Antes de começar
+
+- Permissão necessária: **Config. Empresa › Configurar**.
+- Cada bloco da tela tem o seu próprio botão de salvar: salvar um bloco não grava os outros.
+
+## Passo a passo
+
+1. Abra **Administração › Config. Empresa**.
+2. **Dados da empresa:** atualize **Razão Social**, **Nome Fantasia**, **Telefone**, **E-mail**, endereço e **URL da Logo**. O **CNPJ** só pode ser lido. Clique em **Salvar**.
+3. **Layout do Orçamento:** escolha o **Layout do link público** e o **Layout do PDF / impressão**, entre **Clássico** e **Editorial**. Clique em **Salvar Layout**.
+4. **Parâmetros Financeiros:** informe **% Multa por atraso** e **% Juros ao mês**. Clique em **Salvar Parâmetros**.
+5. **Configuração de E-mail (SMTP):** informe **Host SMTP**, **Porta**, **Usuário / E-mail**, **Senha** e **Remetente (From)**. Marque **SSL/TLS (porta 465)** se o servidor usar essa porta. Clique em **Salvar SMTP**.
+6. Com o SMTP já configurado, clique em **Testar Conexão**. Aparece **E-mail de teste enviado com sucesso!** ou o motivo do erro.
+
+## O que é importante
+
+- **A senha do SMTP não aparece depois de salva.** Quando já está configurada, deixe o campo em branco para manter a senha atual.
+- **O selo Configurado** aparece quando host, usuário e senha estão gravados.
+- **O layout vale para os próximos orçamentos abertos.** Confira o resultado na prévia do orçamento ([Enviar o orçamento ao cliente](/decor/orcamentos/enviar-ao-cliente/)).

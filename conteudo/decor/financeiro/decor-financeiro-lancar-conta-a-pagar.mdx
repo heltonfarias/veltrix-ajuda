@@ -1,0 +1,82 @@
+---
+id: decor-financeiro-lancar-conta-a-pagar
+titulo: "Lançar uma conta a pagar"
+resumo: "Lançar à mão uma conta a pagar, com o fornecedor, o tipo de despesa, o vencimento e o valor."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: pagamentos
+features: [decor.financeiro.contas-pagar]
+perfis: [financeiro]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 6
+---
+
+Lançar à mão uma conta a pagar, com o fornecedor, o tipo de despesa, o vencimento e o valor.
+
+## Quando usar
+- **Para o que não vem de nota fiscal recebida:** a folha de pagamento, a internet, um imposto, uma tarifa do banco.
+- **A conta de um fornecedor com nota normalmente não é lançada aqui.** A nota que ele emite contra o CNPJ da empresa chega sozinha ao **Monitor de DF-e**, e a conta a pagar nasce ao lançar a entrada dessa nota ([Revisar e lançar a entrada de uma nota recebida](/decor/fiscal/lancar-entrada-de-nota-recebida/)).
+
+## Passo a passo
+1. Abra **Financeiro › Contas a Pagar** e clique em **Nova Conta**.
+
+   ![Botão Nova Conta na tela Contas a Pagar](./img/lancar-conta-a-pagar/01.jpg)
+
+**Documento**
+
+2. Em **Nº Documento**, digite o número. Se a conta veio de uma nota fiscal, use o número da nota. Numa tarifa do banco, crie um código (exemplo: TRF e a data).
+3. Em **Nº Nota** e **Tipo Documento**, preencha quando for uma nota fiscal. Numa tarifa do banco, pode deixar em branco.
+
+   ![Formulário da nova conta a pagar](./img/lancar-conta-a-pagar/02.jpg)
+
+**Fornecedor e despesa**
+
+4. Em **Fornecedor**, digite o nome e escolha na lista.
+5. Em **Tipo de Despesa**, escolha o tipo. Às vezes ele já vem preenchido: com o banco como fornecedor, vem **Juros e Tarifas Bancárias**.
+6. Em **Filial**, confira a filial em que você está lançando.
+
+**Datas, valor e pagamento**
+
+7. Preencha **Data Documento**, **Vencimento** e **Valor**.
+8. Em **Banco**, escolha o banco. Em **Forma de Pagamento**, escolha a forma.
+9. Em **Histórico**, escreva do que se trata: a tarifa, o pedido ou uma garantia, por exemplo.
+
+   ![Datas, valor, pagamento e histórico preenchidos](./img/lancar-conta-a-pagar/03.jpg)
+
+**Se precisar**
+
+10. Se a conta já foi paga, marque **Baixar automaticamente ao criar (valor já pago)**. Aparece **Data do Pagamento**, e o **Banco** precisa estar selecionado.
+11. Se chegou um boleto com várias parcelas, marque **Repetir este lançamento em mais parcelas**. Escolha **Frequência** e **Nº de parcelas**, e confira as datas em **Revisar vencimentos**.
+
+    ![Repetir o lançamento em mais parcelas](./img/lancar-conta-a-pagar/04.jpg)
+
+**Para salvar**
+
+12. Clique em **Salvar**. Com parcelas, o botão muda para **Criar 4 parcelas** (o número acompanha as parcelas).
+13. Aparece o aviso de que a conta foi salva, e a janela continua aberta, com os dados mantidos para um novo lançamento. Para sair, clique no **✕**. A conta aparece na lista.
+14. Se clicar em **Salvar** de novo com o mesmo número, o sistema recusa e mostra **Documento já cadastrado para este fornecedor**.
+
+    ![Aviso de documento já cadastrado](./img/lancar-conta-a-pagar/05.jpg)
+
+## O que é importante
+- **O sistema não aceita número de documento repetido.** Com o mesmo número para o mesmo fornecedor, não há como lançar duplicatas.
+- **Use sempre o número da nota ou do boleto.** É assim que a trava de duplicatas funciona.
+- **A baixa automática lança a conta já paga.** Assim que você criar, ela vai para o extrato como uma conta que foi paga.
+- **A janela não fecha sozinha ao salvar.** Os dados ficam na tela para um novo lançamento.
+
+## Boas práticas
+- **Escolha bem o tipo de despesa: é ele que forma o resultado.** Cada conta entra no demonstrativo de resultado (DRE) pelo seu tipo de despesa. Por isso o fornecedor já tem um tipo de despesa padrão, que vem preenchido. Quais tipos existem é uma escolha de cada empresa.
+
+## Perguntas frequentes
+- **Dá para saber de que venda é cada conta a pagar?** Ainda não direto na conta. O sistema liga a compra e a chegada do material ao pedido de compra da venda, mas a parcela a pagar não fica ligada à venda. Para achar depois, escreva no **Histórico** o pedido a que a conta se refere.
+
+## Veja também
+
+- **Antes:** [Revisar e lançar a entrada de uma nota recebida](/decor/fiscal/lancar-entrada-de-nota-recebida/): a outra origem da conta a pagar.
+- **Depois:** [Pagar uma conta e conferir](/decor/financeiro/pagar-conta-e-conferir/): no pagamento, registre a baixa da conta.

@@ -1,0 +1,57 @@
+---
+id: decor-financeiro-tirar-relatorios-de-contas
+titulo: "Tirar os relatórios de contas a receber e a pagar"
+resumo: "Listar as contas a pagar ou a receber de um período e exportar a lista para o Excel."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: relatorios
+features: [decor.financeiro.relatorios.contas-receber, decor.financeiro.relatorios.contas-pagar]
+perfis: [financeiro, gestor]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 11
+---
+
+Listar as contas a pagar ou a receber de um período e exportar a lista para o Excel.
+
+## Quando usar
+- **Na rotina semanal do financeiro.** O relatório de contas a pagar é a lista do que precisa ser pago na semana.
+
+## Passo a passo
+
+**Contas a pagar**
+
+1. No menu, em **Financeiro**, abra **Relatórios** e clique em **Contas a Pagar**.
+2. Em **Período**, selecione as datas.
+3. Em **Tipo de data**, escolha **Vencimento**, **Pagamento** ou **Emissão**.
+4. Se precisar, filtre também por **Status**, **Fornecedor**, **Tipo de despesa** e **Filial**.
+5. Confira os cartões com os totais e a lista, na aba **Analítico**.
+6. Clique em **Exportar Excel**.
+
+   ![Relatório de contas a pagar](./img/tirar-relatorios-de-contas/01.jpg)
+
+**Contas a receber**
+
+7. Em **Relatórios**, clique em **Contas a Receber**.
+8. Selecione o **Período** e o **Tipo de data**, e clique em **Exportar Excel**. Aqui os filtros são **Status**, **Cliente**, **Agente**, **Banco** e **Tipo de receita**.
+
+   ![Relatório de contas a receber](./img/tirar-relatorios-de-contas/02.jpg)
+
+## O que é importante
+- **Serve para provisionar a semana.** Para fazer os lançamentos da próxima semana, selecione por dias (só a segunda-feira, só a terça, e assim por diante) e exporte para o Excel.
+- **O mesmo vale para contas a receber.** Os dois relatórios seguem o mesmo caminho.
+- **Dá para escolher a data do filtro.** Em Tipo de data: vencimento, pagamento ou emissão.
+- **O filtro Tipo de despesa lê a despesa por natureza.** É a mesma classificação que forma o resultado (DRE) ([Lançar uma conta a pagar](/decor/financeiro/lancar-conta-a-pagar/)).
+
+## Perguntas frequentes
+- **Dá para ver no relatório de que venda é cada pagamento?** Ainda não: a parcela a pagar não fica ligada à venda. Veja como registrar o pedido na conta, no [Lançar uma conta a pagar](/decor/financeiro/lancar-conta-a-pagar/).
+
+## Veja também
+
+- **Antes:** [Lançar uma conta a pagar](/decor/financeiro/lancar-conta-a-pagar/): as contas lançadas, à mão ou pela nota recebida, entram no relatório.
+- **Depois:** [Pagar uma conta e conferir](/decor/financeiro/pagar-conta-e-conferir/): pagar o que vence.

@@ -1,0 +1,49 @@
+---
+id: decor-admin-aprovar-ou-negar-solicitacao
+titulo: "Aprovar ou negar uma solicitação de autorização"
+resumo: "Responda aos pedidos que dependem de aprovação, como um desconto acima do limite."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: autorizacao
+features: [decor.admin.autorizacoes]
+perfis: [administrador]
+tags: []
+relacionados: [decor-admin-criar-regra-de-autorizacao]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 8
+---
+
+## Antes de começar
+
+- Permissão necessária: **Autorizações › Aprovar** para **Aprovar** e **Negar**. **Aprovar por token** pede **Autorizações › Editar**.
+- A solicitação nasce quando alguém faz uma ação que passa de um limite definido em uma regra ([Criar uma regra de autorização](/decor/admin/criar-regra-de-autorizacao/)).
+
+## Passo a passo
+
+1. Abra **Administração › Autorizações**. A lista abre em **Pendente** e se atualiza sozinha a cada 15 segundos.
+2. Clique na linha para ver o IP, a estação e o motivo. Confira o módulo, a ação, a referência, o solicitante e o valor.
+3. Escolha como responder:
+   - **Aprovar:** abre **Aprovar Solicitação** com o resumo. Escreva uma observação, se quiser, e clique em **✓ Aprovar**.
+   - **Aprovar por token:** digite o **Token (6 dígitos)** que o autorizador recebeu por WhatsApp e clique em **Confirmar Aprovação**.
+   - **Negar:** em **Negar Solicitação**, escreva o **Motivo** (obrigatório) e clique em **✕ Negar**.
+
+Para ver o que já foi respondido, use os filtros **Aprovado**, **Negado**, **Expirado** ou **Todos**.
+
+## O que é importante
+
+- **A aprovação tem prazo.** O token vale 5 minutos. Passado esse tempo, a solicitação vira **Expirado** e o solicitante precisa pedir de novo.
+- **Fica registro.** O sistema guarda quem respondeu, o IP e a estação.
+- **Uma solicitação só é respondida uma vez.** Se já estiver aprovada ou negada, o sistema avisa.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Token inválido" | Confira os 6 dígitos recebidos por WhatsApp. |
+| "Token expirado" ou "Solicitação expirada" | Peça ao solicitante para refazer o pedido. |
+| "Solicitação já está APROVADO/NEGADO" | Outra pessoa já respondeu. Veja o resultado no filtro correspondente. |
+| Não vejo os botões **Aprovar** e **Negar** | Seu perfil não tem **Autorizações › Aprovar**. Peça ao administrador. |

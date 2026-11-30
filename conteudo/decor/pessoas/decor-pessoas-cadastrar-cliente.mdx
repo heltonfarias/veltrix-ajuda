@@ -17,6 +17,12 @@ status: rascunho
 ordem: 1
 ---
 
+## Quando usar
+
+- No primeiro atendimento, o cliente pode nascer dentro do orçamento, só com o nome ([Criar um orçamento](/decor/orcamentos/criar-orcamento/)). Esse cadastro vai para **Pessoas**, mas sem CPF e sem endereço.
+- Antes de fechar a venda, complete o cadastro aqui, com CPF e endereço. Sem o cadastro completo, o orçamento não é aprovado ([Aprovar um orçamento](/decor/orcamentos/aprovar-orcamento/)).
+- Costuma ser o vendedor que atende o cliente.
+
 ## Antes de começar
 
 - Permissão necessária: **Pessoas › Criar**. Para corrigir um cadastro, **Pessoas › Editar**.
@@ -61,3 +67,14 @@ O cliente aparece na busca de **Comercial › Pessoas** e já pode ser escolhido
 - **Entrega em outro endereço?** Cadastre em **Endereços Adicionais**.
 - **Uma pessoa pode ter mais de um papel.** Um arquiteto, por exemplo, pode ser também **Cliente** quando faz uma compra pessoal.
 - **Para aprovar o orçamento, o cadastro precisa estar completo:** CPF ou CNPJ, endereço e ao menos um contato. Um cliente criado pelo atalho **+ Cadastrar cliente** do orçamento tem só o nome e precisa ser completado aqui.
+
+## Boas práticas
+
+- **Um cliente, um cadastro, com vários endereços.** Cliente que volta a comprar usa o mesmo cadastro, e endereço novo entra como mais um endereço. É pelo código do cliente que o sistema mostra, no funil de entregas, que ele tem mais de uma venda. Com dois cadastros, uma venda pode ser entregue e a outra esquecida, e os números da empresa ficam errados.
+- **O endereço de entrega fica no cadastro, não na observação.** Ao gerar o protocolo de entrega, quem gera escolhe entre os endereços do cadastro do cliente ([Criar a entrega e o link do instalador](/decor/logistica/criar-entrega/)). Um endereço escrito só na observação da venda não aparece ali.
+- **Melhor deixar em branco do que pôr errado.** Se o pedido chegou sem o telefone ou sem o endereço do cliente, deixe o campo vazio e complete depois. Dado errado suja a base.
+
+## Perguntas frequentes
+
+- **O cliente que eu crio dentro do orçamento vai para Pessoas?** Vai, mas incompleto: sem CPF e sem endereço. Complete aqui antes de fechar a venda.
+- **Há dois clientes com o mesmo nome. Como sei qual é qual?** Pelo código, que aparece ao lado do nome.

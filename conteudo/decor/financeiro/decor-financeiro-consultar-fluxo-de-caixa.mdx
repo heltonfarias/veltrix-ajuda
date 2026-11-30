@@ -1,0 +1,45 @@
+---
+id: decor-financeiro-consultar-fluxo-de-caixa
+titulo: "Consultar o fluxo de caixa"
+resumo: "Veja os créditos, os débitos e o saldo acumulado dos bancos em um período, e exporte para o Excel."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: bancos
+features: [decor.financeiro.fluxo-caixa]
+perfis: [financeiro, gestor]
+tags: []
+relacionados: [decor-financeiro-trabalhar-o-extrato-bancario]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 12
+---
+
+## Antes de começar
+
+- Permissão necessária: **Fluxo de Caixa › Visualizar**.
+- O fluxo mostra os lançamentos bancários, os mesmos do **Extrato Bancário** ([Trabalhar o extrato bancário](/decor/financeiro/trabalhar-o-extrato-bancario/)).
+
+## Passo a passo
+
+1. Abra **Financeiro › Fluxo de Caixa**.
+2. Escolha o **Banco**, ou deixe **Todos os bancos**.
+3. Em **Apurar por**, escolha **Data do lançamento** ou **Data do extrato**. A segunda usa a data da conciliação e, quando o lançamento ainda não tem, cai para a data do lançamento.
+4. Ajuste **De** e **Até**. Por padrão, vai do dia 1 do mês até hoje. A lista muda na hora, sem botão de gerar.
+5. Leia os cartões **Saldo Anterior**, **Total Créditos**, **Total Débitos** e **Saldo Final**, e a tabela com o **Saldo Acumulado** linha a linha.
+6. Para levar os dados, clique em **Exportar Excel** (arquivo `fluxo-caixa-AAAA-MM-DD.xlsx`) ou em **Imprimir**.
+
+## O que é importante
+
+- **O Saldo Anterior soma tudo antes da data "De".** Créditos menos débitos de todos os lançamentos anteriores. Sem a data "De", ele é zero.
+- **Bancos inativos ficam de fora** do fluxo e dos saldos.
+- **Valores negativos aparecem em vermelho.**
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nenhum lançamento no período." | Amplie o período em **De** e **Até** ou escolha **Todos os bancos**. |
+| O saldo não bate com o banco | Concilie o extrato ([Conciliar o banco pelo arquivo OFX](/decor/financeiro/conciliar-pelo-arquivo-ofx/)). |

@@ -1,0 +1,46 @@
+---
+id: decor-admin-ajustar-perfil-de-acesso
+titulo: "Ajustar um perfil de acesso"
+resumo: "Crie um perfil ou mude as permissões de um perfil existente, tela por tela."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: perfis
+features: [decor.admin.perfis]
+perfis: [administrador]
+tags: []
+relacionados: [decor-admin-criar-usuario-e-dar-perfil, decor-admin-como-funciona-o-acesso]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 6
+---
+
+## Antes de começar
+
+- Permissão necessária: **Perfis & Permissões › Criar** para um perfil novo e **Editar** para mudar um existente.
+
+## Para criar um perfil
+
+1. Abra **Administração › Perfis & Permissões** e clique em **Novo Perfil**.
+2. Preencha o **Nome do perfil** (obrigatório) e, se quiser, a **Descrição**.
+3. Em **Permissões**, marque o que o perfil pode fazer. A árvore tem três níveis: o grupo do menu, a tela e as ações (**Listar**, **Visualizar**, **Criar**, **Editar**, **Excluir**, **Aprovar**, entre outras). Marcar o grupo ou a tela marca tudo que está dentro. Para achar um módulo, use o filtro **Todos os módulos**.
+4. Clique em **Criar Perfil**.
+
+## Para mudar as permissões de um perfil
+
+1. Clique no ícone **Editar** do perfil.
+2. Marque ou desmarque as ações. O contador mostra quantas estão selecionadas.
+3. Clique em **Salvar**.
+
+## Se uma tela nova não aparece na árvore
+
+Clique em **Sincronizar Permissões**. O sistema inclui as permissões novas e as vincula ao perfil Admin. Depois, reabra o perfil e marque o que precisar.
+
+## O que é importante
+
+- **A lista que você salva substitui a anterior.** O que estiver desmarcado sai do perfil.
+- **A mudança vale no próximo login.** Quem está logado precisa sair e entrar de novo.
+- **Perfil não se exclui.** Para tirar um perfil de uso, edite e ponha o **Status** em **Inativo**. Ele some da lista de perfis ao criar usuários.
+- **Dê só o necessário.** Ações como **Excluir**, **Aprovar** e **Configurar** merecem atenção: dê-as só a quem precisa.

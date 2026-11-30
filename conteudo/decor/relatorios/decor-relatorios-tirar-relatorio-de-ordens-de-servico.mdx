@@ -1,0 +1,47 @@
+---
+id: decor-relatorios-tirar-relatorio-de-ordens-de-servico
+titulo: "Tirar o relatório de ordens de serviço"
+resumo: "Veja as OS por período, status, tipo e agente, em lista por OS ou por item, com custo e margem."
+tipo: procedimento
+produto: [decor]
+modulo: relatorios
+atividade: relatorios
+features: [decor.comercial.relatorios.ordens-servico]
+perfis: [gestor, servicos]
+tags: []
+relacionados: [decor-relatorios-tirar-relatorio-de-orcamentos]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+## Antes de começar
+
+- Permissão necessária: **Relatórios › Ordens de Serviço › Listar**.
+
+## Passo a passo
+
+1. Abra **Comercial › Relatórios › Ordens de Serviço**.
+2. No topo, escolha **Analítico** (uma linha por OS) ou **Sintético** (uma linha por item, agrupada em produtos e serviços).
+3. Em **Período**, escolha a data a usar: **Entrada**, **Saída**, **Aprovação** ou **Faturamento**, e informe **De** e **Até**.
+4. Filtre, se quiser, por **Status** (**Aberta**, **Aprovada**, **Fechada**, **Faturada**, **Cancelada**), **Tipo de OS** (entrega, instalação, garantia, conserto e outros), **Cliente** e **Agente**. Sem nenhum status marcado, vêm todos, exceto as canceladas.
+5. No **Analítico**, escolha a **Quebra por**: **Sem quebra**, **Status**, **Tipo de OS** ou **Agente**.
+6. Escolha a ordenação e clique em **Gerar relatório**.
+
+## Para levar o resultado
+
+Use **Exportar Excel** ou **Imprimir A4**, que abre a página de impressão em nova aba. **Limpar** volta tudo ao padrão.
+
+## O que é importante
+
+- **As colunas de custo, lucro e margem** (**Custo**, **Lucro**, **Margem %**) aparecem junto dos valores de produtos, serviços e limpeza.
+- **O limite é de linhas por relatório.** Se aparecer o aviso de resultado limitado, refine o período ou os filtros.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nenhum registro encontrado. Ajuste os filtros acima." | Amplie o período ou tire filtros. |
+| "Erro ao gerar o relatório." | Reduza o período e tente de novo. |

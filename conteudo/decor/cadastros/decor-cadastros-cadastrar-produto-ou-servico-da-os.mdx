@@ -1,0 +1,38 @@
+---
+id: decor-cadastros-cadastrar-produto-ou-servico-da-os
+titulo: "Cadastrar um produto ou serviço da OS"
+resumo: "Crie o catálogo de produtos e serviços que entram nas ordens de serviço, com valor, custo e dados fiscais da NFS-e."
+tipo: procedimento
+produto: [decor]
+modulo: cadastros
+atividade: cadastros
+features: [decor.operacional.produtos-servicos]
+perfis: [administrador, servicos]
+tags: []
+relacionados: [decor-ordens-servico-consultar]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 3
+---
+
+## Antes de começar
+
+- Permissão necessária: **Produtos e Serviços (OS) › Criar** (e **Editar** ou **Excluir**).
+- É um cadastro diferente do **Cadastro de Produtos** do estoque: este alimenta os itens incluídos nas ordens de serviço.
+
+## Passo a passo
+
+1. Abra **Comercial › Cadastro › Produtos e Serviços (OS)** e clique em **Novo**.
+2. **Identificação:** informe a **Referência / Código** (obrigatória e única), a **Linha** e a **Descrição** (como o item aparece na OS).
+3. **Classificação:** escolha o **Tipo** (**Serviço** ou **Produto**), a **Categoria** (**Venda**, **Manutenção**, **Limpeza** ou **Garantia**), a **Unidade** e a **Ref. Hunter**.
+4. **Preço e custos:** informe o **Valor de venda**, o **Custo**, a **% Margem**, a **% Impostos** e a **% Bonificação**.
+5. Se o **Tipo** for **Serviço**, preencha, se precisar, os **Dados fiscais da NFS-e Nacional**: **Cód. tributação nacional**, **Cód. tributação municipal**, **Código NBS**, **Cód. tributação Goiânia**, **Alíquota do ISS (%)**, **CST do IBS/CBS** e **Classificação tributária (cClassTrib)**. Campos em branco usam o padrão da empresa, em **Monitor NFS-e › Configuração**.
+6. Clique em **Cadastrar**.
+
+## O que é importante
+
+- **A referência não pode se repetir.** A mensagem é "Referência de serviço já cadastrada".
+- **Os códigos fiscais aceitam só dígitos.**
+- **O botão de salvar não avisa o campo vazio.** Se nada acontecer ao clicar, confira **Referência** e **Descrição**.

@@ -1,0 +1,34 @@
+---
+id: decor-admin-erro-nao-consigo-entrar
+titulo: "Não consigo entrar no sistema"
+resumo: "Mensagens de erro do login e da escolha da empresa, e o que fazer em cada uma."
+tipo: solucao
+produto: [decor]
+modulo: admin
+atividade: entender
+features: [decor.login, decor.selecionar-empresa, decor.esqueci-senha, decor.redefinir-senha]
+perfis: [administrador]
+tags: []
+relacionados: [decor-admin-como-funciona-o-acesso]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Login ou senha inválidos" | Confira o e-mail e a senha. O sistema não diz qual dos dois está errado. Se não lembrar a senha, use **Esqueceu sua senha?**. |
+| "Informe um e-mail válido" | O login é um e-mail completo, como `nome@exemplo.com`. |
+| "Nenhuma empresa vinculada" | O login existe, mas não está ligado a nenhuma empresa ativa. Peça ao administrador para vincular você à empresa. |
+| "Usuário não encontrado na empresa" | Seu cadastro está **Inativo** nessa empresa, ou não existe nela. Peça ao administrador para reativar ([Desativar ou reativar um usuário](/decor/admin/desativar-ou-reativar-usuario/)). |
+| "Empresa inválida ou sem acesso" | Você escolheu uma empresa a que não tem acesso. Volte e escolha outra. |
+| "Token provisório inválido ou expirado" | Você demorou para escolher a empresa. Clique em **Sair** e faça o login de novo. |
+| "Falha no CAPTCHA. Tente novamente." | Recarregue a página e refaça a verificação antes de clicar em **Entrar**. |
+| "Muitas tentativas. Aguarde 15 minutos." | Espere 15 minutos antes de tentar de novo. |
+| "Token inválido ou expirado", na tela de nova senha | O link de recuperação venceu (30 minutos) ou já foi usado. Peça um novo em **Esqueceu sua senha?**. |
+| "As senhas não coincidem" ou "A senha deve ter ao menos 6 caracteres" | Digite a mesma senha nos dois campos, com 6 caracteres ou mais. |
+| Não recebi o e-mail de recuperação | A resposta é sempre a mesma, exista ou não o e-mail. Confira o endereço digitado e a caixa de spam, e peça um novo link. Cada novo pedido invalida os anteriores. |

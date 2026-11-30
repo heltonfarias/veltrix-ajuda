@@ -1,0 +1,61 @@
+---
+id: decor-logistica-entregar-para-retirada-na-loja
+titulo: "Entregar para retirada na loja"
+resumo: "Registrar a entrega de um produto que o cliente, ou alguém por ele, vem buscar na loja."
+tipo: procedimento
+produto: [decor]
+modulo: logistica
+atividade: entrega
+features: [decor.operacional.entregas]
+perfis: [servicos]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 7
+---
+
+Registrar a entrega de um produto que o cliente, ou alguém por ele, vem buscar na loja. É o mesmo protocolo de entrega, sem instalador e com o nome de quem retira. O protocolo impresso e assinado é o comprovante da retirada.
+
+## Quando usar
+- O produto chegou e não vai ser entregue nem instalado. Por exemplo: o papel de parede que o cliente vem buscar, ou o tecido que um estofador retira.
+- Na tela, os itens aparecem em **Pendentes de Entrega**, com **Só chegados** marcado.
+- Se o produto vai ser entregue ou instalado, o caminho é outro: [Criar a entrega e o link do instalador](/decor/logistica/criar-entrega/) e [Criar a entrega e o link do instalador](/decor/logistica/criar-entrega/).
+
+## Antes de começar
+- A chegada do item está registrada ([Registrar a chegada da nota de compra](/decor/compras/registrar-chegada/)).
+
+## Passo a passo
+1. Em **Logística › Painel de Entregas**, aba **Pendentes de Entrega**, marque **Só chegados**.
+2. Na coluna **A ENTREGAR**, digite a quantidade de cada item que vai ser retirado e clique em **Criar Entrega** ([Criar a entrega e o link do instalador](/decor/logistica/criar-entrega/)).
+3. Na janela **Nova Entrega**, preencha a **Data da Entrega**: o dia em que a pessoa vem buscar.
+4. Em **Observações**, escreva quem vai retirar. Exemplo: "Será retirado na loja pelo estofador fulano".
+5. Em **Instalador / Montador**, não escolha ninguém.
+6. Em **Tipo de Atendimento**, escolha **Entrega (padrão)**.
+
+   ![Nova Entrega, com quem retira em Observações e sem instalador](./img/entregar-para-retirada-na-loja/01.jpg)
+
+7. Clique em **Confirmar Entrega**. O protocolo abre na tela, com a observação em **Informações adicionais**.
+
+   ![Protocolo com a observação de quem retira](./img/entregar-para-retirada-na-loja/02.jpg)
+
+8. Clique em **Imprimir**, no canto de baixo à direita, e colha a assinatura de quem retira, no **Aceite**.
+
+## O que é importante
+- **A observação vai para o protocolo.** O que se escreve em **Observações** sai impresso, em **Informações adicionais**.
+- **O aceite é a assinatura de quem recebe.** No protocolo, quem recebe declara que recebeu os produtos. Há campos para o cliente, para o montador ou instalador e para a data e a hora da conclusão.
+- **A venda passa para Em entrega.** Com o protocolo gerado, a venda vai para a coluna **Em entrega** do **Funil de Entregas** ([Acompanhar o Funil de Entregas](/decor/logistica/funil-de-entregas/)).
+
+## Boas práticas
+- **Peça antes o nome de quem vem retirar.** Ao avisar o cliente de que o produto chegou, pergunte quem vai buscar e deixe o protocolo pronto. Com o nome no protocolo, o produto não é entregue à pessoa errada.
+- **Imprima e colha a assinatura em toda retirada.** A assinatura vale em qualquer entrega, também na loja.
+
+## Perguntas frequentes
+- **Quem retira pode assinar no celular, sem imprimir?** Ainda não. A assinatura no celular existe no link do instalador. Para a retirada na loja, essa opção ainda não existe.
+
+## Veja também
+
+- **Antes:** [Acompanhar o funil de entregas](/decor/logistica/funil-de-entregas/): a venda tem itens disponíveis para entrega, e o cliente vai buscar.
+- **Depois:** [Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/): a nota fiscal da venda.

@@ -1,0 +1,44 @@
+---
+id: decor-financeiro-trabalhar-o-extrato-bancario
+titulo: "Trabalhar o extrato bancário"
+resumo: "Ver o que entrou e o que saiu de um banco num período, com o saldo."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: bancos
+features: [decor.financeiro.lancamentos]
+perfis: [financeiro]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 8
+---
+
+Ver o que entrou e o que saiu de um banco num período, com o saldo.
+
+## Quando usar
+- **Depois de uma baixa ou de uma transferência,** para ver o lançamento no banco escolhido: os pagamentos ([Pagar uma conta e conferir](/decor/financeiro/pagar-conta-e-conferir/)), os recebimentos baixados num banco ([Dar baixa num recebimento](/decor/financeiro/dar-baixa-no-recebimento/)) e as transferências ([Transferir entre bancos (e estornar)](/decor/financeiro/transferir-entre-bancos/)).
+
+## Passo a passo
+1. Abra **Financeiro › Extrato Bancário**.
+2. Em **Banco**, escolha o banco.
+3. Em **De** e **Até**, coloque o período.
+
+   ![Filtros de banco e de período](./img/trabalhar-o-extrato-bancario/01.jpg)
+
+4. Confira os cartões **Saldo Inicial**, **Créditos**, **Débitos** e **Saldo Final**.
+5. Confira os lançamentos na lista. Cada linha traz as datas, o banco, o tipo, a forma, o histórico, o valor e o saldo.
+
+   ![Extrato com a saída de um pagamento](./img/trabalhar-o-extrato-bancario/02.jpg)
+
+## O que é importante
+- **O que foi baixado em Contas a Pagar aparece aqui.** O extrato mostra a saída com o valor negativo e, no Histórico, a palavra Pagamento e o número do documento.
+- **Este extrato é o do sistema.** Ele mostra o que foi lançado aqui. Conferir esses lançamentos com o extrato que o banco manda é a conciliação ([Conciliar o banco pelo arquivo OFX](/decor/financeiro/conciliar-pelo-arquivo-ofx/)).
+
+## Veja também
+
+- **Antes:** [Pagar uma conta e conferir](/decor/financeiro/pagar-conta-e-conferir/): a conta foi paga.
+- **Depois:** [Conciliar o banco pelo arquivo OFX](/decor/financeiro/conciliar-pelo-arquivo-ofx/): com o arquivo do banco em mãos.

@@ -1,0 +1,62 @@
+---
+id: decor-estoque-registrar-movimentacao-ou-transferencia
+titulo: "Registrar uma movimentação ou transferência de estoque"
+resumo: "Dê entrada, saída ou ajuste em um produto e transfira quantidades entre locais."
+tipo: procedimento
+produto: [decor]
+modulo: estoque
+atividade: movimentacao
+features: [decor.estoque.movimentacoes]
+perfis: [estoque]
+tags: []
+relacionados: [decor-estoque-consultar-saldo, decor-estoque-como-funciona-o-estoque]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 3
+---
+
+## Antes de começar
+
+- Permissão necessária: **Movimentações › Criar** (para ver o histórico basta **Listar**).
+- Os locais já devem estar cadastrados ([Cadastrar um local de estoque](/decor/estoque/cadastrar-local-de-estoque/)).
+
+## Para registrar uma movimentação
+
+1. Abra **Estoque › Movimentações** e clique em **Nova Movimentação**.
+2. Em **Tipo de movimentação**, escolha **Entrada**, **Saída**, **Ajuste +**, **Ajuste −** ou **Devolução**.
+3. Em **Produto**, digite ao menos 2 caracteres e escolha na lista (código — descrição).
+4. Escolha o **Local**. O principal já vem selecionado.
+5. Informe a **Quantidade**.
+6. Se quiser, preencha **Custo Unit.** e **Observação**.
+7. Confira o resumo colorido, como "Entrada de N un. — produto", e clique em **Registrar**.
+
+## Para transferir entre locais
+
+1. Clique em **Transferir**.
+2. Escolha a **Origem** e o **Destino**. Eles precisam ser diferentes.
+3. Escolha o **Produto**, informe a **Quantidade** e, se quiser, uma **Observação**.
+4. Clique em **Transferir**.
+
+## Para consultar o histórico
+
+Use os filtros **Local**, **Produto**, **Tipo**, **De** e **Até**. A tabela mostra data, tipo, produto, local, quantidade (verde entra, vermelho sai), custo e a referência, como "Venda #", "Orç. #" ou "Transf. #". São 30 registros por página.
+
+## Resultado esperado
+
+Aparece **Movimentação registrada com sucesso.** (ou **Transferência realizada com sucesso.**) e o **Saldo** do produto muda. A transferência gera duas linhas ligadas: uma saída na origem e uma entrada no destino.
+
+## O que é importante
+
+- **Não dá para editar nem apagar.** Para corrigir, registre um **Ajuste +** ou **Ajuste −** com uma observação.
+- **O sistema não impede saldo negativo.** Em **Saída**, **Ajuste −** e **Transferência**, confira o saldo antes ([Consultar o saldo de estoque](/decor/estoque/consultar-saldo/)).
+- **O botão só habilita com os campos obrigatórios** (tipo, produto, local e quantidade; na transferência, origem e destino).
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Local de origem e destino devem ser diferentes." | Escolha locais diferentes. |
+| "Erro ao registrar movimentação" ou "Erro ao transferir estoque" | Confira os dados e tente de novo. Se persistir, avise o suporte com a mensagem exata. |
+| O produto não aparece na busca | Digite ao menos 2 caracteres e confira se o produto está cadastrado ([Cadastrar um produto](/decor/estoque/cadastrar-produto/)). |

@@ -1,0 +1,54 @@
+---
+id: decor-admin-criar-regra-de-autorizacao
+titulo: "Criar uma regra de autorização"
+resumo: "Defina quais ações exigem a aprovação de um gerente e a partir de que limite."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: autorizacao
+features: [decor.admin.autorizacao-regras]
+perfis: [administrador]
+tags: []
+relacionados: [decor-admin-aprovar-ou-negar-solicitacao]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 7
+---
+
+## Antes de começar
+
+- Permissão necessária: **Regras de Autorização › Criar** (e **Editar** ou **Excluir** para mudar uma regra).
+- Só as ações que o sistema manda para aprovação passam por uma regra. Sem regra ativa para o módulo e a ação, a ação é liberada.
+
+## Passo a passo
+
+1. Abra **Administração › Regras de Autorização** e clique em **Nova Regra**.
+2. Escolha o **Módulo** (por exemplo, **orcamentos**) e a **Ação** (por exemplo, **desconto**).
+3. Escreva uma **Descrição** que explique a regra, como "Desconto acima do limite requer aprovação do gerente".
+4. Defina o limite:
+   - **Limite de percentual (%)**: acima desse percentual a ação exige autorização.
+   - **Limite de valor (R$)**: acima desse valor a ação exige autorização.
+5. Em **Perfil autorizador**, escreva quem aprova, como "Gerente". É só uma indicação: não liga a regra ao cadastro de perfis.
+6. Em **WhatsApp do autorizador**, informe o número completo, com DDI e DDD e sem espaços (por exemplo, `5511999999999`). O sistema envia ao autorizador o código para aprovar.
+7. Clique em **Salvar**.
+
+## Para pausar ou apagar uma regra
+
+- **Pausar:** em **Editar**, desmarque **Regra ativa**.
+- **Apagar:** clique em **Excluir** e confirme. A exclusão é definitiva.
+
+## O que é importante
+
+- **Uma regra por módulo e ação.** Para mudar, edite a existente.
+- **Módulo e ação não mudam na edição.** Para trocar, crie outra regra.
+- **Sem limite, exige sempre.** Se nenhum limite for informado, toda solicitação daquela ação pede aprovação.
+- **Percentual vale antes do valor.** Quando a ação informa um percentual e a regra tem limite de percentual, só o percentual é comparado.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Módulo e ação são obrigatórios." | Escolha as duas listas antes de salvar. |
+| "Já existe regra para módulo:ação" | Edite a regra existente, mesmo que esteja inativa. |

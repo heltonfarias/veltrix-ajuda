@@ -1,0 +1,60 @@
+---
+id: decor-ordens-servico-atualizar-data-fim-da-os
+titulo: "Atualizar a data fim da OS"
+resumo: "Registrar na OS o prazo real de entrega da venda."
+tipo: procedimento
+produto: [decor]
+modulo: ordens-servico
+atividade: consulta
+features: [decor.operacional.ordens-servico.item]
+perfis: [servicos]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 3
+---
+
+Registrar na OS o prazo real de entrega da venda. A data fim é o farol de prazo: é por ela que se organizam a compra, a logística e a entrega. Ela aparece no **Painel de Compras** e é o prazo da venda no **Funil de Entregas**.
+
+## Quando usar
+- Quando a previsão dada na venda não vai se cumprir. Exemplo: um cliente em obra, que só vai poder receber no fim de março.
+- A OS já existe. Ela nasce com a data fim igual à data de início, que é a previsão da venda.
+- Qualquer perfil com acesso à operação pode mudar a data. Quem deve mudar é uma decisão de cada empresa. No exemplo do treinamento, foi quem vendeu.
+
+## Passo a passo
+1. Abra a OS. No orçamento, clique no botão da OS, no alto (no exemplo, **OS #2**). Ou abra pela lista, em **Comercial › Ordens de Serviço** ([Consultar as ordens de serviço](/decor/ordens-servico/consultar/)).
+2. Em **Dados da OS**, veja as datas. **DATA INÍCIO** é a previsão dada na venda. **DATA FIM** é o prazo real.
+
+   ![OS com as datas e o botão Editar Data/Hora Fim](./img/atualizar-data-fim-da-os/01.jpg)
+
+3. Clique em **Editar Data/Hora Fim**, no alto à direita.
+4. Na janela, escolha a nova **Data Fim**. **Hora Fim** pode ficar em branco.
+5. Clique em **Salvar**. Aparece **Operação realizada com sucesso!**, e a **DATA FIM** da OS muda.
+
+   ![Janela Editar Data/Hora Fim](./img/atualizar-data-fim-da-os/02.jpg)
+
+6. A nova data passa a aparecer no **Painel de Compras**, na coluna **DATA FINAL**, em todos os itens da OS.
+
+   ![Painel de Compras com a data final nova](./img/atualizar-data-fim-da-os/03.jpg)
+
+## O que é importante
+- **Três datas, três momentos.** **DATA ENTRADA** é o dia em que a OS foi criada; no exemplo, o dia da aprovação. **DATA INÍCIO** é a aprovação mais os dias do **Prazo de entrega** do orçamento: no exemplo, 30 dias depois. **DATA FIM** é o prazo real, que se atualiza quando a previsão muda.
+- **Ainda não fica registrado quem mudou.** Um registro de quem alterou a data está previsto, mas não está pronto.
+- **No Funil de Entregas, o prazo é a data fim.** O prazo que aparece no cartão da venda é o que foi registrado aqui ([Acompanhar o Funil de Entregas](/decor/logistica/funil-de-entregas/)).
+
+## Boas práticas
+- **Mantenha a data fim igual ao que o cliente espera.** É ela que compras, logística e entrega seguem. Data desatualizada esconde o atraso: ninguém percebe que a venda está atrasada.
+- **Avise quando mudar a data.** Enquanto o sistema não registra quem mudou, combine quem pode mudar a data fim e avise a equipe a cada mudança.
+
+## Perguntas frequentes
+- **A OS está Fechada. Ainda dá para mudar a data?** Sim. A janela avisa que o campo pode ser editado mesmo com a OS fechada ou faturada.
+- **Por que a data fim já vem preenchida?** Ela nasce igual à data de início, a previsão da venda. Só mude se o prazo mudar.
+
+## Veja também
+
+- **Antes:** [Criar um orçamento (dados do cabeçalho)](/decor/orcamentos/criar-orcamento/): o **Prazo de entrega**, em dias, vira a data de início da OS.
+- **Antes:** [Escrever a especificação técnica do item](/decor/ordens-servico/escrever-especificacao-tecnica-do-item/): o item da OS já diz o que comprar.
+- **Depois:** [Preparar a OS e liberar as compras](/decor/ordens-servico/liberar-compras/): o que foi liberado aparece no painel de compras com a data fim.

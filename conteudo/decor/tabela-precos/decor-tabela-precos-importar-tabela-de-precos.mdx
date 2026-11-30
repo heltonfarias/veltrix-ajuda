@@ -1,0 +1,95 @@
+---
+id: decor-tabela-precos-importar-tabela-de-precos
+titulo: "Importar a tabela de preços de um fabricante"
+resumo: "Colocar no sistema a tabela de preços que o fabricante manda, de uma vez, a partir de uma planilha."
+tipo: procedimento
+produto: [decor]
+modulo: tabela-precos
+atividade: cadastro
+features: [decor.comercial.tabela-precos]
+perfis: [vendedor, gestor]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+Colocar no sistema a tabela de preços que o fabricante manda, de uma vez, a partir de uma planilha. Serve para incluir itens novos, atualizar os que já existem ou trocar a tabela inteira do fabricante. A tabela é a base do orçamento: o vendedor escolhe o item na tabela, e o preço e a referência vêm dela. Por isso, quando o fabricante muda a tabela, ela é importada de novo, sem redigitar.
+
+## Quando usar
+- Na implantação, para cada fabricante. Depois, sempre que um fabricante mandar uma tabela nova.
+- Antes de importar, a tabela do fornecedor precisa ser passada para o modelo do sistema (ver **Boas práticas**).
+- No começo, quem implanta o sistema costuma preparar as tabelas. Depois, a própria empresa assume, porque as tabelas mudam.
+
+## Passo a passo
+
+**Para abrir a importação**
+
+1. Na aba **Comercial**, clique em **Tabela de Preços**. É a mesma tela da consulta ([Consultar o preço de um produto do fabricante](/decor/tabela-precos/consultar-preco-do-fabricante/)).
+2. Clique em **Importar CSV**, no alto da tela, ao lado de **+ Novo item**.
+
+   ![Botão Importar CSV na tela Tabela de Preços](./img/importar-tabela-de-precos/01.jpg)
+
+**Para preparar o arquivo**
+
+3. Na janela **Importar CSV**, clique em **Baixar modelo CSV**, embaixo do campo **Arquivo CSV**, para ter o modelo do arquivo.
+
+   ![Janela Importar CSV, com os dois modos e o link Baixar modelo CSV](./img/importar-tabela-de-precos/02.jpg)
+
+4. Preencha o modelo no Excel, uma linha por item, e salve como CSV separado por vírgula. O modelo traz:
+   - **os dados do item**, com as mesmas colunas da tela: fabricante, referência, coleção, descrição, cor, tamanho, composição e unidade (metro ou peça);
+   - **o preço unitário**, que é o preço de compra;
+   - **os acréscimos**: o primeiro é o markup; o segundo e o terceiro podem ser o IPI e o ICMS, ou ficar zerados;
+   - **o primeiro desconto**, se você tiver desconto com o fornecedor.
+
+**Para importar sem apagar nada**
+
+5. Em **Modo de importação**, deixe **Adicionar / atualizar**.
+6. Em **Arquivo CSV**, clique em **Escolher arquivo**, escolha a planilha e clique em **Abrir**. O nome do arquivo aparece no campo. No exemplo, **TESTE.csv**.
+7. Clique em **Importar**. Enquanto o sistema trabalha, o botão mostra **Importando...**
+
+   ![Arquivo escolhido e botão Importar](./img/importar-tabela-de-precos/03.jpg)
+
+8. A janela **Resultado da importação** mostra as linhas do arquivo, quantas foram importadas e quantas foram ignoradas, os fabricantes importados e o motivo de cada linha ignorada. Clique em **Concluir**.
+
+   ![Janela Resultado da importação](./img/importar-tabela-de-precos/04.jpg)
+
+**Para conferir os itens**
+
+9. Em **Fabricante**, escolha o fabricante do arquivo. No exemplo, **TESTE (3)**, com os três itens importados.
+10. Confira cada item: referência, descrição, cor, tamanho, composição, unidade e preço de venda. No exemplo, o arquivo tinha R$ 100,00 numa referência e R$ 200,00 na outra, mais o markup. Na tela, os itens aparecem com R$ 200,00 e R$ 400,00.
+
+    ![Itens importados, com o preço de venda](./img/importar-tabela-de-precos/05.jpg)
+
+**Para trocar a tabela inteira do fabricante**
+
+11. Quando o fornecedor mandar uma tabela nova, clique em **Importar CSV** e, em **Modo de importação**, escolha **Substituir**. A opção fica em vermelho.
+
+    ![Modo Substituir escolhido](./img/importar-tabela-de-precos/06.jpg)
+
+12. Em **Arquivo CSV**, escolha a planilha nova, como no passo 6.
+
+## O que é importante
+- **Adicionar / atualizar não apaga nada.** A janela explica: atualiza os itens que já existem (mesmo fabricante, referência, cor e tamanho) e insere os novos.
+- **Substituir apaga antes de importar.** Saem todos os itens atuais do fabricante que está no arquivo, e fica só o que vem na planilha nova. Serve quando chega uma tabela nova, porque podem ter saído referências e entrado outras. Exemplo: a tabela atual é de junho, e o fornecedor mandou outra em setembro.
+- **Linha sem fabricante é ignorada.** No exemplo, o arquivo tinha 8.403 linhas: 3 foram importadas e 8.400 ignoradas, porque estavam em branco no Excel. O resultado mostra cada uma como **Sem fabricante**.
+- **A tabela mostra o preço de venda.** O arquivo traz o preço de compra e os acréscimos. Na tela aparece o preço de venda, e não o preço de custo.
+- **A observação é para avisos do produto.** Por exemplo: final de estoque, queima de estoque ou fora de linha.
+
+## Boas práticas
+- **Passe a tabela do fornecedor para o modelo antes de importar.** A tabela que o fornecedor manda raramente vem no formato do sistema: reorganize as linhas e as colunas no modelo do **Baixar modelo CSV**.
+- **Preencha a referência sempre que o fornecedor tiver.** Com a referência na tabela, ela vem preenchida no item do orçamento e chega certa à compra. Sem ela, o vendedor digita a referência à mão.
+- **Tudo o que se vende entra como tabela, inclusive a confecção.** A mão de obra da cortina também é uma tabela de preços, por exemplo por metro linear, com um preço para cada tipo de cortina (sem forro, com forro blackout) ou de prega. A regra é orçar sempre com tabela.
+- **Mais de uma costureira com preços diferentes? Uma tabela para cada, com nome neutro.** Use nomes como Confecção 1 e Confecção 2, sem o nome da costureira, porque o fornecedor aparece em outros momentos da venda.
+
+## Perguntas frequentes
+- **A venda usa um preço só de confecção, e a costureira é escolhida na hora da compra. Como fica o custo?** O pedido de compra traz o custo da tabela padrão. Se a confecção for para outra costureira, troque o custo à mão no pedido de compra, só daquele item ([Criar o pedido de compra](/decor/compras/criar-pedido-de-compra/)).
+- **A imagem do produto vem na importação?** Não. A imagem fica no cadastro do produto, e não na tabela de preços.
+
+## Veja também
+
+- **Depois:** [Consultar um produto e o preço do fabricante](/decor/tabela-precos/consultar-preco-do-fabricante/): a tabela importada aparece na consulta.
+- **Depois:** [Lançar os itens por ambiente](/decor/orcamentos/criar-orcamento/): a mesma tabela abre no item do orçamento.

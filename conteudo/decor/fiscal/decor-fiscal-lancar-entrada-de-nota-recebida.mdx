@@ -1,0 +1,83 @@
+---
+id: decor-fiscal-lancar-entrada-de-nota-recebida
+titulo: "Revisar e lançar a entrada de uma nota recebida"
+resumo: "É por aqui que a nota de compra entra no sistema."
+tipo: procedimento
+produto: [decor]
+modulo: fiscal
+atividade: recebimento
+features: [decor.compras.monitor-dfe]
+perfis: [faturista, comprador]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 5
+---
+
+É por aqui que a nota de compra entra no sistema. As notas que os fornecedores emitem contra o CNPJ da loja chegam sozinhas, pela SEFAZ. Quem cuida confere se a nota é mesmo da empresa e lança a entrada. Ao lançar, o sistema cadastra o fornecedor e os produtos da nota e já gera a conta a pagar.
+
+## Quando usar
+- Quando a nota aparece no monitor como **Pronta p/ revisão**.
+- Antes de registrar a chegada do material no pedido de compra ([Registrar a chegada da nota de compra](/decor/compras/registrar-chegada/)). A chegada usa a nota que já está no sistema.
+- Costuma ser quem dá entrada nas notas fiscais da empresa, no fiscal ou no financeiro.
+
+## Passo a passo
+
+**Para ver as notas recebidas**
+
+1. Abra **Fiscal › Monitor de DF-e**. Ali aparecem todas as notas emitidas no CNPJ da loja. No alto, a tela mostra quantas estão para revisar e que a captura é automática, pela SEFAZ.
+
+   ![Monitor de DF-e, com as notas recebidas e a coluna Ciência](./img/lancar-entrada-de-nota-recebida/01.jpg)
+
+2. Na linha da nota, clique em **Revisar**. Abre a janela **Revisar DF-e capturado**, com a chave, o emitente, a data de emissão e o valor total da nota.
+
+**Para revisar a nota**
+
+3. Confira o fornecedor. Se ele já está cadastrado, a janela avisa **Fornecedor identificado automaticamente pelo CNPJ**.
+
+   ![Fornecedor identificado pelo CNPJ](./img/lancar-entrada-de-nota-recebida/02.jpg)
+
+4. Se aparecer **Fornecedor não encontrado**, escolha o fornecedor à mão: clique em **Digite nome ou código do fornecedor...**, digite o nome e selecione. No exemplo, um fornecedor de tecidos.
+
+   ![Fornecedor não encontrado, para selecionar à mão](./img/lancar-entrada-de-nota-recebida/03.jpg)
+
+5. Em **Pedido de Compra (opcional)**, digite o número do pedido de compra para vincular a nota a ele. Confira o **Local de Estoque**. No exemplo, o pedido 33742 e o estoque **Principal**.
+6. Em **Itens da NF**, confira o produto em que cada item entra no estoque (**Produto no Estoque**) e o **CFOP de Entrada**.
+7. Deixe marcado **Gerar lançamento em Contas a Pagar** e confira **Vencimento**, **Valor** e **Despesa**. No exemplo, a despesa veio preenchida assim que o fornecedor foi escolhido: **02001 CMV**, custo de material vendido.
+
+   ![Nota revisada, com o lançamento no contas a pagar](./img/lancar-entrada-de-nota-recebida/04.jpg)
+
+**Para lançar a entrada**
+
+8. Clique em **Confirmar e Lançar Entrada** e aguarde. O botão muda para **Confirmando...** e aparece o aviso **Processando...**.
+9. A janela fecha, e um aviso informa que a entrada foi lançada e quantos títulos foram gerados em **Contas a Pagar**. Na lista, o status da nota muda de **Pronta p/ revisão** para **Importada**, e o botão **Revisar** some.
+
+   ![Nota importada, com o aviso do título gerado](./img/lancar-entrada-de-nota-recebida/05.jpg)
+
+## O que é importante
+- **As notas chegam sozinhas.** Tudo o que foi emitido no CNPJ da loja aparece no Monitor de DF-e. A tela informa a captura automática pela SEFAZ e a hora da última sincronização.
+- **A nota também pode entrar pelo XML.** Além do monitor, dá para importar o XML que o fornecedor mandou.
+- **Fornecedor, local de estoque e despesa são obrigatórios.** No exemplo, o botão **Confirmar e Lançar Entrada** ficou apagado até o fornecedor ser escolhido e a despesa aparecer.
+- **A entrada já gera o contas a pagar.** Com **Gerar lançamento em Contas a Pagar** marcado, a nota vai para o **Contas a Pagar** ao confirmar. Os dados vêm da nota: a tela marca **sugerido pela NF**.
+- **A entrada cadastra os produtos da nota.** Cada produto entra com o código do fornecedor e o NCM. É o que permite devolver aquele produto depois.
+- **As escolhas dos itens ficam guardadas.** A janela avisa que o produto e o CFOP de entrada escolhidos ficam memorizados para as próximas notas do fornecedor. O item que já vem com a escolha feita ganha a marca **memorizado**.
+- **O valor da nota pode ser maior que o dos itens.** No exemplo, a nota era de R$ 155,38 e o item, de R$ 110,88. O restante era o frete.
+- **O frete pode ser separado depois, no Contas a Pagar.** A janela de revisão não separa o frete. Quem não separa o frete só precisa confirmar e lançar a entrada.
+- **Lançar a nota não registra a chegada do material.** O material só conta como chegado quando a chegada é registrada no pedido de compra, item por item ([Registrar a chegada da nota de compra](/decor/compras/registrar-chegada/)).
+
+## Boas práticas
+- **Lance só a nota que é da empresa.** O monitor recebe tudo o que foi emitido no CNPJ. Antes de confirmar, veja se a nota é mesmo para vocês e se está certa.
+- **Acerte o vencimento com o combinado.** Se o fornecedor mandou boleto ou tem um prazo de pagamento próprio, confira **Vencimento** e **Valor** antes de lançar. É daqui que sai a conta a pagar.
+
+## Perguntas frequentes
+- **Se eu informar o pedido de compra aqui, o material já conta como chegado?** Não. O número do pedido pode ir na revisão, mas a chegada se registra no próprio pedido de compra, item por item ([Registrar a chegada da nota de compra](/decor/compras/registrar-chegada/)).
+- **Na conta a pagar, dá para ver de qual venda é a compra?** Ainda não na parcela. O sistema liga a nota ao pedido de compra e, pela chegada, à venda, mas a parcela a pagar não mostra a venda.
+
+## Veja também
+
+- **Antes:** [Acompanhar produção e transporte](/decor/fluxos/acompanhar-producao-e-transporte/): o fornecedor produziu, faturou e despachou o pedido.
+- **Depois:** [Dar entrada da nota de compra](/decor/compras/registrar-chegada/): com a nota no sistema e o material na mão, a chegada é registrada no pedido de compra.
+- **Depois, no financeiro:** [Pagar uma conta e conferir](/decor/financeiro/pagar-conta-e-conferir/): a conta a pagar gerada aqui é paga no vencimento.
