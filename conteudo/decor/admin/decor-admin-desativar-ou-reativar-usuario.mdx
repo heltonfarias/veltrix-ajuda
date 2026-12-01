@@ -1,0 +1,40 @@
+---
+id: decor-admin-desativar-ou-reativar-usuario
+titulo: "Desativar ou reativar um usuário"
+resumo: "Bloqueie o acesso de quem saiu da empresa sem apagar o histórico, e reative quando precisar."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: usuarios
+features: [decor.admin.usuarios]
+perfis: [administrador]
+tags: []
+relacionados: [decor-admin-criar-usuario-e-dar-perfil]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 4
+---
+
+## Antes de começar
+
+- Permissão necessária: **Usuários › Excluir** para desativar e **Usuários › Editar** para reativar.
+- Usuários nunca são apagados: o sistema só marca o cadastro como **Inativo**. O histórico do que a pessoa fez continua nas telas.
+
+## Para desativar
+
+1. Abra **Administração › Usuários** e encontre a pessoa.
+2. Na coluna **Ações**, clique em **Desativar**. O ícone só aparece para quem está **Ativo**.
+3. A tela **não pede confirmação**: o usuário passa para **Inativo** na hora.
+
+## Para reativar
+
+1. Na linha do usuário, clique em **Editar**.
+2. Ligue o interruptor **Status** e clique em **Salvar**.
+
+## O que é importante
+
+- **Inativo não entra.** Ao escolher a empresa, a pessoa recebe "Usuário não encontrado na empresa".
+- **Quem já está logado continua até a sessão expirar.** Se precisar cortar o acesso na hora, avise a pessoa para sair, ou troque a senha ([Alterar a senha de um usuário](/decor/admin/alterar-senha-de-usuario/)).
+- **A desativação vale só para esta empresa.** Se a pessoa tem acesso a outras empresas, nelas ela continua ativa.

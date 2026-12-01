@@ -1,0 +1,53 @@
+---
+id: decor-relatorios-tirar-relatorio-de-orcamentos
+titulo: "Tirar o relatório de orçamentos"
+resumo: "Liste orçamentos ou itens por período, vendedor, profissional e situação, e exporte para Excel ou imprima."
+tipo: procedimento
+produto: [decor]
+modulo: relatorios
+atividade: relatorios
+features: [decor.comercial.relatorios.orcamentos]
+perfis: [vendedor, gestor]
+tags: []
+relacionados: [decor-relatorios-tirar-relatorio-de-ordens-de-servico]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 1
+---
+
+## Antes de começar
+
+- Permissão necessária: **Relatórios › Orçamentos › Listar**.
+- Quem não tem a permissão **Ver todos** só enxerga os orçamentos do seu próprio vendedor. O campo **Vendedor** vem travado, e a pessoa precisa ter um colaborador vinculado ao usuário, senão o relatório sai vazio.
+
+## Passo a passo
+
+1. Abra **Comercial › Relatórios › Orçamentos**.
+2. No topo, escolha **Orçamentos** (um orçamento por linha) ou **Itens** (um item por linha).
+3. Em **Período**, escolha **Data do orçamento** ou **Data de aprovação** e as datas **De** e **Até**. Os atalhos **Este mês**, **Mês anterior** e **Este ano** preenchem as datas.
+4. Se quiser, filtre por **Vendedor**, **Profissional**, **Status** (**Aberto**, **Aprovado**, **Faturado**, **Liberado**, **Cancelado**) e **Situação**. Sem nenhum status marcado, vêm todos, exceto os cancelados.
+5. Em **Apresentação**, escolha o **Tipo** (**Completo** ou **Simplificado**), a **Quebra por** (**Sem quebra**, **Profissional** ou **Vendedor**) e a ordenação.
+6. No modo **Itens**, abra **Filtros do item** para filtrar por fornecedor, linha, tipo de produto, descrição, cidade, bairro e UF.
+7. Clique em **Gerar relatório**.
+
+## Para levar o resultado
+
+- **Exportar Excel:** gera o arquivo com as mesmas colunas e totais da tela.
+- **Imprimir A4:** abre uma página de impressão em nova aba. No modo **Itens**, o A4 sai sempre no layout simplificado.
+- **Limpar:** volta os filtros ao padrão e apaga o resultado.
+
+## O que é importante
+
+- **A data final conta o dia inteiro.**
+- **Com quebra, cada grupo tem um Subtotal** e o fim traz o **TOTAL GERAL**.
+- **O relatório mostra no máximo 50.000 linhas.** Se aparecer o aviso "Resultado limitado a 50.000 linhas", refine o período ou os filtros.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nenhum registro encontrado. Ajuste os filtros acima." | Amplie o período ou tire filtros. |
+| Relatório vazio para um vendedor | Peça ao administrador para vincular o colaborador ao seu usuário ([Criar um usuário e dar o perfil](/decor/admin/criar-usuario-e-dar-perfil/)). |
+| "Erro ao gerar o relatório." | Reduza o período e tente de novo. |

@@ -1,0 +1,51 @@
+---
+id: decor-logistica-cadastrar-instalador-e-gerar-link
+titulo: "Cadastrar um instalador e gerar o link de campo"
+resumo: "Cadastre quem instala, defina os dias e a agenda dele e gere o link para ele acessar a agenda sem login."
+tipo: procedimento
+produto: [decor]
+modulo: logistica
+atividade: instaladores
+features: [decor.operacional.instaladores]
+perfis: [servicos, administrador]
+tags: []
+relacionados: [decor-logistica-montar-rota-do-dia, decor-logistica-criar-entrega]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 8
+---
+
+## Antes de começar
+
+- Permissão necessária: **Instaladores › Criar** (e **Editar** para mudar um cadastro ou gerar o link).
+- O caminho no menu é **Comercial › Cadastro › Instaladores**.
+
+## Para cadastrar
+
+1. Abra **Comercial › Cadastro › Instaladores** e clique em **Novo Instalador**.
+2. Em **Dados**, preencha o **Nome** (obrigatório), o **Telefone**, o **Celular** e o **E-mail**.
+3. Em **Agenda**, marque os **Dias disponíveis**, escolha **Tem Agenda** (**Sim**) e informe o **Tempo Divisão (min)**, a **Hora Inicial** e a **Hora Final**.
+4. Em **Roteamento (Agenda)**, informe a **Latitude inicial** e a **Longitude inicial** do ponto de saída do instalador. Sem elas, o roteamento por proximidade não funciona ([Montar a rota do dia](/decor/logistica/montar-rota-do-dia/)).
+5. Se o instalador também é fornecedor, escolha o **Fornecedor vinculado**.
+6. Clique em **Criar Instalador**.
+
+## Para gerar o link de campo
+
+1. Na linha do instalador, clique no ícone **Link de Campo (agenda pública)**.
+2. Clique em **Gerar link de campo**.
+3. Clique em **Copiar** e envie o link ao instalador. Ele abre a agenda sem precisar de login.
+
+## O que é importante
+
+- **Gerar um novo link invalida o anterior.** Quem tinha o link antigo perde o acesso.
+- **Só aparece na agenda quem está cadastrado.** O instalador precisa existir aqui para ser escolhido num agendamento.
+- **Excluir não pede conferência de uso.** Antes de excluir, confira se o instalador ainda tem atendimentos.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nome é obrigatório" | Preencha o nome. |
+| "Instalador não encontrado" | Atualize a lista: outra pessoa pode ter excluído. |

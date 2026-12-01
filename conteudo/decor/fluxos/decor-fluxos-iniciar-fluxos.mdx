@@ -17,11 +17,36 @@ status: publicado
 ordem: 1
 ---
 
+## Quando usar
+
+- Logo depois de aprovar a venda ([Aprovar um orçamento](/decor/orcamentos/aprovar-orcamento/)).
+- O sinal é a venda em **Aprovado**: enquanto ela estiver lá, falta criar a OS, iniciar os fluxos ou liberar o financeiro.
+- Costuma ser quem fechou a venda, porque é quem combinou tudo com o cliente.
+
 ## Antes de começar
 
 - Permissão necessária: **Orçamentos › Editar**. Para mudar o responsável e o vencimento, também **Fluxos P.Venda › Editar**.
 - O orçamento precisa estar aprovado. Veja [Aprovar um orçamento](/decor/orcamentos/aprovar-orcamento/).
 - Os modelos de fluxo, com as tarefas e os prazos de cada um, são cadastrados em **Administração › Fluxos P.Venda**.
+
+## Criar a OS antes dos fluxos
+
+Aprovar não cria a ordem de serviço. Crie a OS e revise os itens antes de iniciar os fluxos.
+
+1. Abra o orçamento aprovado. No canto superior direito, clique em **Criar OS**.
+
+   ![Botão Criar OS no orçamento aprovado](./img/criar-os/01.jpg)
+
+2. A ordem de serviço abre como **Aberta**, com os itens em **Itens da OS**.
+
+   ![Itens da ordem de serviço, ainda com Comprar em Não](./img/criar-os/02.jpg)
+
+3. No item, clique no ícone de editar. Revise a quantidade, o fabricante, as medidas e a cor.
+4. Quando o item estiver liberado para compra, coloque **Comprar?** em **Sim** e clique em **Salvar**. O passo a passo item por item está no [Liberar os itens da OS para compra](/decor/ordens-servico/liberar-compras/).
+
+   ![Janela Editar Item, com o campo Comprar?](./img/criar-os/03.jpg)
+
+5. Clique em **Voltar**. Em **Comercial › Orçamentos**, escolha **Aprovado**, clique em **Buscar** e clique no número do orçamento.
 
 ## Iniciar os fluxos do orçamento
 
@@ -77,3 +102,19 @@ A observação fica embaixo do nome da tarefa, à vista de quem vai fazê-la. Us
 | "Todos os fluxos aplicáveis já foram inicializados" | Os fluxos já existem. Clicar de novo em **Inicializar Todos** não cria fluxos repetidos. |
 | A tela vazia pede para clicar em "Inicializar Fluxo" | O botão se chama **Inicializar Todos**, no topo da tela. |
 | A janela **Adicionar Fluxo** diz "Nenhum fluxo cadastrado" | Ainda não há modelos de fluxo. Eles são criados em **Administração › Fluxos P.Venda**. |
+
+## Boas práticas
+
+- **Quem fechou a venda cria a OS e inicia os fluxos.** É a hora de conferir a venda e registrar o que foi combinado com o cliente. Quando outra pessoa faz isso, o que foi alinhado na venda pode se perder.
+- **O combinado de cada produto vai na observação do fluxo daquele tipo de produto.** Por exemplo, um recado para quem vai medir, ou uma entrega parcial combinada com o cliente. Depois de fechada, a venda não se reabre para acrescentar informação. Escreva pensando em quem vai ler.
+- **O que compras precisa ver vai na especificação técnica do item, na OS.** Quem compra trabalha pelo painel de compras, por fornecedor, e não lê venda por venda. A especificação pode ser corrigida na OS enquanto o pedido de compra não foi liberado ([Escrever a especificação técnica do item](/decor/ordens-servico/escrever-especificacao-tecnica-do-item/)).
+- **Cortina e persiana só vão para a compra depois da medição.** O resto pode ser liberado logo. Um tecido com pouco estoque pode ser comprado antes, pela medida de projeto, se quem vendeu avisar.
+
+## Perguntas frequentes
+
+- **O cliente comprou cortina e papel de parede. Quantos fluxos nascem?** Um para cada tipo de produto da venda. O do papel é curto: liberar a compra, confirmar a chegada e agendar a entrega. O da cortina é mais longo, com acompanhamento de obra e medição.
+- **Preciso escolher o responsável de cada tarefa?** Não, se o fluxo estiver bem cadastrado: ele já vem com o responsável. Trocar é a exceção.
+- **O sistema manda a tarefa para o vendedor que fechou a venda?** Não. O responsável vem do cadastro do fluxo. Quando a loja tem vários vendedores, o fluxo costuma vir com um responsável genérico, e quem inicia os fluxos troca para si o responsável das tarefas que são dele, em **Responsável / Vencimento** (passos 10 e 11).
+- **A obra só fica pronta para medir daqui a um mês. O que faço com a tarefa?** Escreva a observação e mude o vencimento para a data em que vale voltar a falar com a obra.
+- **Dá para ser lembrado de cobrar o fornecedor antes de o prazo vencer?** Dá. Use uma tarefa do fluxo com vencimento. Exemplo: um papel de parede importado com chegada prevista para o dia 15 ganha uma tarefa para confirmar a chegada com o fornecedor no dia 5.
+- **Posso criar a OS e não liberar a compra?** Pode. Uma venda para entregar daqui a alguns meses fica com a OS criada e a compra por liberar. O financeiro é liberado normalmente.

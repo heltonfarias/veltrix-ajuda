@@ -1,0 +1,66 @@
+---
+id: decor-formularios-criar-formulario-dinamico
+titulo: "Criar e publicar um formulário dinâmico"
+resumo: "Monte um questionário com campos e regras, teste na pré-visualização e publique para usar nos atendimentos."
+tipo: procedimento
+produto: [decor]
+modulo: formularios
+atividade: formularios
+features: [decor.operacional.formularios]
+perfis: [administrador]
+tags: []
+relacionados: [decor-formularios-configurar-tipo-de-atendimento, decor-formularios-como-funcionam-os-formularios-dinamicos]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+## Antes de começar
+
+- Permissão necessária: **Formulários › Criar** para um formulário novo, **Editar** para mudar e publicar, e **Visualizar** para abrir o editor.
+- Para partir de um modelo pronto, clone **Check-in de Instalação**, **Conclusão do Atendimento** ou **Avaliação do Cliente**.
+
+## Para criar
+
+1. Abra **Comercial › Cadastro › Formulários Dinâmicos** e clique em **Novo formulário**. Para partir de um existente, clique em **Clonar** na linha.
+2. Informe o **Nome** (obrigatório) e, se quiser, a **Descrição**. Clique em **Criar e abrir editor**.
+3. Em **Campos**, clique em **Adicionar campo** e escolha o tipo:
+   - **Texto e números:** Texto, Texto longo, Número, Data, Hora, Sim/Não.
+   - **Escolha:** Seleção, Opções (radio), Múltipla seleção.
+   - **Captura em campo:** Foto, Arquivo, Assinatura, Geolocalização, Leitura de QR.
+   - **Integração:** **Ocorrência (cadastro)** e **Status da O.S.**, que atualiza o status da O.S. ao concluir.
+   - **Apoio e cálculo:** Título, Texto informativo, Valor calculado.
+4. Em cada campo, preencha o **Rótulo**, o **Texto de ajuda** e ligue **Resposta obrigatória** quando for o caso. Nos campos de escolha, cadastre as opções, uma por linha.
+5. Se quiser que a IA monte um primeiro rascunho, clique em **Gerar com IA**, descreva o formulário e clique em **Gerar rascunho**. Revise tudo antes de publicar.
+6. Na aba **Regras**, defina o que acontece conforme as respostas: **Exibir**, **Ocultar**, **Tornar obrigatório** ou **Tornar opcional**, com condições como "é igual a" ou "está preenchido", combinadas por **E** ou **OU**.
+7. Use a **Pré-visualização** para testar as respostas e ver as regras agindo. Nada ali é salvo.
+8. Clique em **Salvar rascunho** (ou Ctrl+S).
+
+## Para publicar
+
+1. Resolva as pendências indicadas no topo ("N pendência(s)").
+2. Clique em **Publicar**, escreva as **Notas da versão** (opcional) e clique em **Publicar agora**.
+3. Vincule o formulário a uma etapa em [Configurar um tipo de atendimento](/decor/formularios/configurar-tipo-de-atendimento/).
+
+## Para alterar um formulário publicado
+
+Abra-o e clique em **Criar nova versão para editar**. Edite, salve e publique de novo. O **Histórico de versões** mostra as versões **Publicada**, **Rascunho** e **Substituída**.
+
+## O que é importante
+
+- **A chave técnica** (em **Avançado**) deve ter só minúsculas, números e _, e não pode se repetir. Renomeá-la atualiza as regras e os cálculos do rascunho, mas não as respostas antigas.
+- **Remover um campo remove as regras que o usam.** A tela oferece **Desfazer** por alguns segundos.
+- **Valor calculado** usa uma expressão como `{{quantidade}} * {{preco}}`, com + − * / e parênteses.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Adicione ao menos um campo antes de publicar" | Crie pelo menos um campo. |
+| "Campo N: informe o rótulo" | Preencha o rótulo do campo indicado. |
+| "Adicione ao menos uma opção." | Campos de escolha precisam de opções. |
+| "Expressão inválida — confira parênteses e operadores." | Revise a expressão do valor calculado. |
+| "Só é possível editar uma versão em rascunho — crie uma nova versão" | Clique em **Criar nova versão para editar**. |
+| "Formulário possui respostas — arquive-o em vez de excluir" | O sistema arquiva em vez de excluir. Nada se perde. |

@@ -1,0 +1,76 @@
+---
+id: decor-financeiro-emitir-e-cancelar-boletos-pelo-convenio
+titulo: "Emitir e cancelar boletos pelo convênio"
+resumo: "Gerar o boleto ou o Pix de uma parcela pelo banco, a partir de Contas a Receber ou do orçamento."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: recebimentos
+features: [decor.financeiro.contas-receber, decor.financeiro.convenios-bancarios]
+perfis: [financeiro]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 5
+---
+
+Gerar o boleto ou o Pix de uma parcela pelo banco, a partir de Contas a Receber ou do orçamento. Com o convênio, o boleto e o Pix saem registrados no banco.
+
+## Quando usar
+- Para toda parcela que a empresa queira receber por boleto ou por Pix. É este o caminho do dinheiro da venda: as parcelas certas na venda, o boleto ou o Pix registrado no banco, a baixa sozinha quando o cliente paga, e o financeiro cuidando só do que atrasou.
+- Quando a parcela não mostra o ícone do banco em **Ações**, ou os detalhes avisam que o agente não tem convênio bancário. É o sinal de que falta trocar o agente.
+- Costuma ser o financeiro. Quem gera o boleto é uma decisão de cada empresa.
+
+## Antes de começar
+- A parcela precisa estar num agente com convênio bancário. Sem convênio, o sistema não gera boleto nem Pix.
+- O convênio precisa estar homologado. Primeiro se faz a homologação do convênio com o banco; depois, ele é habilitado no sistema.
+
+## Passo a passo
+
+**Para colocar a parcela num agente com convênio**
+
+1. Abra **Financeiro › Contas a Receber**. A coluna **Agente** mostra o agente de cada parcela.
+2. Nos detalhes da parcela (o olho, em **Ações**), a parte **Cobrança Bancária (Boleto / Pix)** avisa quando o agente não tem convênio bancário vinculado.
+
+   ![Aviso de agente sem convênio bancário](./img/emitir-e-cancelar-boletos-pelo-convenio/01.jpg)
+
+3. Na lista, marque o quadrado das parcelas e clique em **Alterar Agente (2)**. O número é a quantidade de parcelas marcadas.
+
+   ![Parcelas marcadas e o botão Alterar Agente](./img/emitir-e-cancelar-boletos-pelo-convenio/02.jpg)
+
+4. Em **Novo Agente**, escolha um dos agentes de banco e clique em **Alterar 2 documento(s)**.
+
+   ![Janela Alterar Agente](./img/emitir-e-cancelar-boletos-pelo-convenio/03.jpg)
+
+**Para gerar o boleto na lista**
+
+5. Arraste a lista para a direita até **Ações** e clique no ícone do banco. É ali que se gera o boleto ou o Pix.
+
+   ![Ícone do banco na coluna Ações](./img/emitir-e-cancelar-boletos-pelo-convenio/04.jpg)
+
+**Para gerar o boleto no orçamento**
+
+6. Clique no **Nº Pedido** da parcela e depois em **Abrir orçamento →**.
+7. Desça até **Parcelas** e clique no ícone do banco, em **Ações**.
+
+   ![Parcelas do orçamento, com o ícone do banco](./img/emitir-e-cancelar-boletos-pelo-convenio/05.jpg)
+
+**Depois de clicar no ícone**
+
+8. O boleto é gerado automaticamente, e você pode baixar o PDF.
+
+## O que é importante
+- **O ícone do banco depende do agente.** Com um agente sem convênio, a linha não mostra o ícone. Depois da troca de agente, ele aparece em Ações.
+- **A ligação é direta com o banco.** O sistema fala direto com o banco, e o boleto é gerado automaticamente.
+
+## Perguntas frequentes
+- **Gerar os boletos já permite liberar a venda?** Pode permitir. Os boletos autorizados para emissão são uma das provas para liberar o financeiro, ao lado do comprovante do sinal e do comprovante do pagamento pelo link ([Criar a O.S., liberar e faturar o orçamento](/decor/orcamentos/liberar-e-faturar/)). Dependendo da rotina da empresa, gerar os boletos já basta.
+- **O cliente pagou o boleto. Preciso dar a baixa?** Não. O boleto e o Pix gerados pelo convênio recebem a baixa sozinhos quando o cliente paga.
+
+## Veja também
+
+- **Antes:** [Fechar a venda: aprovar o orçamento](/decor/orcamentos/aprovar-orcamento/): aprovar a venda gera as parcelas, conforme a forma de pagamento.
+- **Depois:** [Dar baixa num recebimento](/decor/financeiro/dar-baixa-no-recebimento/): a baixa à mão do que o cliente pagou de outro jeito.

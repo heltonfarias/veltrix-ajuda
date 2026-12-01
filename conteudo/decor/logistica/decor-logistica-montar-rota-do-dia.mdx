@@ -1,0 +1,94 @@
+---
+id: decor-logistica-montar-rota-do-dia
+titulo: "Montar a rota do dia na agenda"
+resumo: "Colocar na Agenda os atendimentos do dia, com o horário, o instalador e o cliente, e imprimir o cronograma para a equipe."
+tipo: procedimento
+produto: [decor]
+modulo: logistica
+atividade: entrega
+features: [decor.operacional.agenda]
+perfis: [servicos]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 6
+---
+
+Colocar na Agenda os atendimentos do dia, com o horário, o instalador e o cliente, e imprimir o cronograma para a equipe. O Roteamento ajuda a ver qual instalador está mais perto.
+
+Quem sai da loja para entregar, instalar ou fazer um serviço sai com a agenda do dia. No sistema, ela chega ao instalador pelo link, com a lista do que está no nome dele, para ele fazer a rota.
+
+## Quando usar
+- Para organizar o dia e a semana da equipe externa e imprimir a agenda de cada instalador.
+- Numa urgência do dia, para achar o instalador que está mais perto do cliente.
+- A entrega de uma venda se agenda a partir do protocolo, no cronograma do Painel de Entregas ([Criar a entrega e o link do instalador](/decor/logistica/criar-entrega/)). É esse agendamento que leva os itens ao link do instalador.
+- Costuma ser a logística.
+
+## Passo a passo
+
+**Para criar o agendamento**
+
+1. No menu à esquerda, na parte **Comercial**, clique em **Agenda**. A tela é um cronograma das datas, como no [Agendar e registrar a medição no fluxo](/decor/fluxos/agendar-e-registrar-medicao/).
+2. Clique em **+ Novo**. Abre a janela **Novo Agendamento**.
+3. Em **Período**, confira o **Início** e o **Fim**, com a data e a hora. No exemplo, a janela abriu em 11/11/2026, das 08:00 às 09:00, e mostra a **Duração**: 1h.
+4. Em **Descrição**, escreva o que vai ser feito. No exemplo: instalação e o nome do cliente.
+5. Em **Situação**, escolha em que pé está o atendimento: **Agendado**, **Confirmado**, **Em atendimento**, **Concluído** ou **Cancelado**.
+
+   ![Janela Novo Agendamento, com Período, Descrição e Situação](./img/montar-rota-do-dia/01.jpg)
+
+6. Em **Instaladores**, marque o instalador ou o profissional que vai fazer o serviço.
+7. Em **Cliente**, busque o cliente pelo nome ou pelo código e clique nele.
+
+   ![Instalador marcado, busca do cliente e botão Criar](./img/montar-rota-do-dia/02.jpg)
+
+8. O endereço do cliente aparece logo abaixo. Confira. Se precisar, ele pode ser modificado.
+9. Clique em **Criar**. O agendamento entra na Agenda, no dia e no horário escolhidos, com a situação. No exemplo, das 08:00 às 09:00, como **AGENDADO**.
+
+   ![Agendamento criado na Agenda](./img/montar-rota-do-dia/03.jpg)
+
+**Para conferir ou mudar o agendamento**
+
+10. Clique no agendamento na Agenda. Abre a janela **Editar Agendamento**, com o início, o fim e a duração, que é o prazo para fazer o serviço. Embaixo ficam os botões **Excluir**, **Cancelar** e **Salvar**.
+
+    ![Janela Editar Agendamento](./img/montar-rota-do-dia/04.jpg)
+
+**Para ver o roteamento**
+
+11. Clique em **Roteamento**. Ao lado do calendário, abre o quadro **Roteamento por Proximidade**, com **Instalador**, **Data** e o botão **Calcular Rota**.
+
+    ![Quadro Roteamento por Proximidade](./img/montar-rota-do-dia/05.jpg)
+
+**Para imprimir o cronograma**
+
+12. Clique em **Imprimir**. Abre a **Agenda da Semana**, dia por dia, com o instalador, o horário, a situação, o cliente, o endereço e a descrição. Os dias vazios aparecem como **Sem agendamentos**.
+
+    ![Agenda da Semana pronta para imprimir](./img/montar-rota-do-dia/06.jpg)
+
+13. Clique em **Voltar** para voltar à Agenda.
+14. Para imprimir só a agenda de um instalador, escolha o nome dele no filtro **Todos os instaladores**. Aparece uma faixa com o nome dele e os dias da semana. Clique em **Imprimir**: a Agenda da Semana sai só com ele, e o nome aparece no alto, em **Instalador**.
+
+    ![Filtro com um instalador escolhido e botão Imprimir](./img/montar-rota-do-dia/07.jpg)
+
+**Para a equipe receber**
+
+15. No menu, na parte **Logística**, clique em **Atendimentos**. É dali que a equipe recebe o cronograma: no atendimento, o instalador recebe o link com o que ele tem para fazer no dia. Depois, ele informa se concluiu ou não, se teve alguma pendência ou se precisa de retorno. Para acompanhar, siga o [Acompanhar o atendimento do instalador](/decor/logistica/acompanhar-atendimento-do-instalador/).
+
+## O que é importante
+- **O link do instalador nasce do cronograma.** Quando um protocolo de entrega ou uma ordem de serviço entra no cronograma, o instalador passa a ter o link com o que fazer no dia ([Criar a entrega e o link do instalador](/decor/logistica/criar-entrega/)).
+- **Cada agendamento reserva o horário.** Depois de criado, ele aparece na agenda, e aquele horário fica reservado.
+- **Dá para pôr mais instaladores e outras datas.** É possível adicionar outros instaladores e outras datas no agendamento.
+- **O roteamento serve para achar quem está mais perto.** Ele ajuda a ver se há um cliente mais próximo e qual instalador está mais perto. Serve, por exemplo, quando acontece uma intercorrência no dia, como uma cortina que caiu na casa de um cliente que precisa ser atendido.
+- **A rota precisa do ponto de saída do instalador.** Se o quadro avisar que nenhum instalador tem ponto inicial cadastrado e pedir para preencher **latInicial** e **lngInicial** no cadastro de instaladores.
+- **A impressão pode ser de todos ou de um instalador.** Dá para imprimir o total do dia ou da semana, ou só a agenda de um instalador.
+- **O instalador precisa estar cadastrado.** Só quem está no cadastro de instaladores aparece para escolher no agendamento.
+
+## Boas práticas
+- **Todo serviço externo na agenda.** Quem sai para entregar, instalar, medir ou levar material a um prestador precisa estar agendado, para sair com o link do dia. A agenda do sistema substitui a planilha à parte.
+
+## Veja também
+
+- **Antes:** [Agendar a entrega ou a instalação no cronograma](/decor/logistica/criar-entrega/): o protocolo entrou no cronograma e gerou o link do instalador.
+- **Depois:** [Acompanhar o atendimento do instalador](/decor/logistica/acompanhar-atendimento-do-instalador/): o instalador responde no link, e a logística acompanha em **Atendimentos**.

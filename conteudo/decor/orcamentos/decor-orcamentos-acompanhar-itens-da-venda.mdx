@@ -1,0 +1,49 @@
+---
+id: decor-orcamentos-acompanhar-itens-da-venda
+titulo: "Acompanhar os itens da venda"
+resumo: "Ver, item por item, onde está cada produto da venda: se já tem OS, se já foi pedido ao fornecedor, se chegou e se foi entregue."
+tipo: procedimento
+produto: [decor]
+modulo: orcamentos
+atividade: acompanhar
+features: [decor.comercial.orcamentos.item]
+perfis: [vendedor]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 20
+---
+
+Ver, item por item, onde está cada produto da venda: se já tem OS, se já foi pedido ao fornecedor, se chegou e se foi entregue. É a resposta para a pergunta mais comum do cliente, "o meu produto já chegou?", sem precisar perguntar a outra área.
+
+## Quando usar
+- Da venda aprovada até a entrega, sempre que o cliente perguntar pelo produto.
+- Antes de perguntar a compras ou à logística: o sistema responde a maior parte das dúvidas sobre o andamento.
+- Costuma ser quem vendeu, que é quem o cliente procura.
+
+## Passo a passo
+1. Abra o orçamento da venda (**Comercial › Orçamentos**). Também dá para chegar pelo **Funil de Entregas**: no cartão da venda, clique em **Abrir orçamento**.
+2. Desça até **Rastreamento de Itens** e clique na seta para abrir a seção.
+3. Cada linha é um item da venda. Leia as colunas **OS**, **Pedido de Compra**, **Chegada** e **Entrega**.
+
+   ![Rastreamento de Itens no orçamento](./img/acompanhar-itens-da-venda/01.jpg)
+
+## O que é importante
+- **Verde quer dizer feito; cinza, que o item ainda não chegou àquela etapa.** A etapa em azul é a que está em andamento. No exemplo, o pedido ainda **Pendente**, ou a entrega que falta fazer.
+- **Os números contam unidades.** Em **Chegada** e **Entrega**, "9 / 9" quer dizer que chegaram 9 de 9; "0 / 9", que nenhuma foi entregue ainda.
+- **Cada item mostra a sua situação.** Embaixo do nome vêm o ambiente, a quantidade e uma etiqueta, como **Aguardando pedido**, **Em pedido — aguard. chegada** ou **Aguardando entrega**. Se a quantidade mudou na OS, aparecem as duas, por exemplo **Qtd: 10 (OS: 9)**.
+- **O pedido aparece, mas não abre.** A coluna **Pedido de Compra** mostra o número do pedido e o fornecedor. Quem vende normalmente não tem permissão para mexer no pedido de compra.
+
+## Boas práticas
+- **Consulte o sistema antes de perguntar.** Primeiro o rastreamento dos itens. Se o item não chegou, o fluxo de tarefas da venda (ícone **Fluxos Pós-Venda**, no alto do orçamento), onde quem cuida da compra anota, por exemplo, a nota fiscal e a previsão de entrega. Só então procure quem cuida daquela etapa.
+
+## Perguntas frequentes
+- **Tem outro jeito de ver o que chegou?** No **Funil de Entregas**, o cartão da venda mostra quantos itens chegaram. Ao clicar no cartão, aparecem os itens por tipo de produto ([Acompanhar o Funil de Entregas](/decor/logistica/funil-de-entregas/)).
+
+## Veja também
+
+- **Antes:** [Confirmar a chegada do material](/decor/compras/registrar-chegada/): a chegada registrada aparece na coluna **Chegada**.
+- **Depois:** [Acompanhar o funil de entregas](/decor/logistica/funil-de-entregas/): o que chegou fica disponível para entrega.

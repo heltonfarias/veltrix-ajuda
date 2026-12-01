@@ -1,0 +1,42 @@
+---
+id: decor-estoque-como-funciona-o-estoque
+titulo: "Como funciona o estoque"
+resumo: "Entenda saldo, reservado e disponível, de onde vêm as reservas e o que muda o saldo."
+tipo: conceito
+produto: [decor]
+modulo: estoque
+atividade: entender
+features: [decor.estoque, decor.estoque.movimentacoes, decor.estoque.reservas, decor.estoque.locais]
+perfis: [estoque, gestor]
+tags: []
+relacionados: [decor-estoque-consultar-saldo, decor-estoque-registrar-movimentacao-ou-transferencia]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 1
+---
+
+O estoque guarda a quantidade de cada produto em cada **local** (loja, depósito, showroom). Quatro telas, no menu **Estoque**, cuidam dele:
+
+| Tela | Para que serve |
+|---|---|
+| **Saldo** | Ver quanto há de cada produto, quanto está reservado e quanto está disponível. Só consulta. |
+| **Movimentações** | Registrar entradas, saídas, ajustes, devoluções e transferências entre locais. |
+| **Reservas** | Ver e cancelar o que está reservado para orçamentos e vendas. |
+| **Locais** | Cadastrar os lugares onde o estoque fica. |
+
+## Saldo, reservado e disponível
+
+- **Saldo Atual:** o que existe no local.
+- **Reservado:** a parte do saldo separada para um orçamento, uma venda ou outro canal.
+- **Disponível:** Saldo Atual menos Reservado. É o que ainda pode ser prometido.
+
+O **Status** de cada produto usa o disponível: **Esgotado** quando ele chega a zero ou menos, **Abaixo** quando fica abaixo do **Mínimo**, e **OK** nos demais casos.
+
+## O que é importante
+
+- **O Saldo não se edita.** Ele muda por **Movimentações**, por **Entrada de NF-e** e pelas reservas.
+- **O histórico não se apaga.** Cada movimentação fica registrada, sem edição nem exclusão. Para corrigir um erro, registre uma movimentação de **Ajuste +** ou **Ajuste −**.
+- **Reserva exige disponível.** O sistema recusa uma reserva maior que o disponível, com a mensagem "Estoque insuficiente. Disponível: X, solicitado: Y."
+- **Só os produtos que controlam estoque entram aqui.** Quem define isso é o campo **Controla estoque** do cadastro do produto ([Cadastrar um produto](/decor/estoque/cadastrar-produto/)).

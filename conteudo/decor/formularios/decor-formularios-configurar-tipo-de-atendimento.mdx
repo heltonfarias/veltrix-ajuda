@@ -1,0 +1,54 @@
+---
+id: decor-formularios-configurar-tipo-de-atendimento
+titulo: "Configurar um tipo de atendimento"
+resumo: "Defina a sequência de etapas que o instalador vê no link e vincule os formulários de cada etapa."
+tipo: procedimento
+produto: [decor]
+modulo: formularios
+atividade: formularios
+features: [decor.operacional.tipos-atendimento]
+perfis: [administrador]
+tags: []
+relacionados: [decor-formularios-criar-formulario-dinamico, decor-formularios-como-funcionam-os-formularios-dinamicos]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 3
+---
+
+## Antes de começar
+
+- Permissão necessária: **Tipos de Atendimento › Criar** e **Editar**.
+- Os formulários que serão usados já devem estar **publicados** ([Criar e publicar um formulário dinâmico](/decor/formularios/criar-formulario-dinamico/)).
+
+## Passo a passo
+
+1. Abra **Comercial › Cadastro › Tipos de Atendimento** e clique em **+ Novo tipo**. Digite o nome do tipo.
+2. Clique no tipo para expandi-lo.
+3. Clique em **+ Etapa** e preencha o **Título da etapa**, o tipo e, se a etapa for **Obrigatória**, marque a caixa. Os tipos de etapa são:
+   - **Check-in (chegada + GPS)**
+   - **Questionário (formulário)**
+   - **Fotos**
+   - **Assinatura**
+   - **Conferência de itens**
+   - **Informativo**
+   - **Revisão / concluir**
+4. Na etapa **Questionário**, escolha o formulário na lista. Ela mostra só os publicados.
+5. Use as setas ▲ e ▼ para ordenar as etapas.
+6. Clique em **Salvar etapas**. Aparece **Etapas salvas.**
+7. Para que ele valha para as entregas e O.S. sem tipo próprio, marque a caixa **padrão**.
+
+## O que é importante
+
+- **Só um tipo é o padrão.** Marcar outro desmarca o anterior.
+- **Salvar substitui todas as etapas do tipo.**
+- **Excluir desativa o tipo** e tira a marca de padrão. A tela pede confirmação.
+- **Hoje não dá para renomear um tipo pela tela.** Crie outro com o nome certo.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Toda etapa precisa de um título" | Preencha o título de todas as etapas. |
+| Etapa "x" é um questionário e precisa de um formulário | Escolha um formulário publicado na etapa. |

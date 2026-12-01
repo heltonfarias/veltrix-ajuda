@@ -1,0 +1,91 @@
+---
+id: decor-financeiro-emitir-boleto-das-parcelas
+titulo: "Emitir o boleto das parcelas"
+resumo: "Gerar pelo sistema o boleto de cada parcela da venda, já registrado no banco, e abrir o boleto para imprimir ou salvar em PDF."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: recebimentos
+features: [decor.financeiro.contas-receber, decor.comercial.orcamentos.item]
+perfis: [financeiro, vendedor]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 4
+---
+
+Gerar pelo sistema o boleto de cada parcela da venda, já registrado no banco, e abrir o boleto para imprimir ou salvar em PDF. Quando o cliente paga, a parcela recebe a baixa sozinha: ninguém precisa entrar no banco, digitar o boleto nem dar a baixa à mão.
+
+## Quando usar
+- Depois de aprovar a venda ([Aprovar um orçamento](/decor/orcamentos/aprovar-orcamento/)), com as parcelas já acertadas: datas, valor do sinal e forma de pagamento. O vencimento do boleto vem da parcela.
+- Quando a venda está parada em **Aprovado** porque a parte financeira ainda não foi resolvida. Os boletos autorizados para emissão são uma das provas que permitem liberar o financeiro ([Criar a O.S., liberar e faturar o orçamento](/decor/orcamentos/liberar-e-faturar/)). Dependendo da rotina da empresa, gerar os boletos já basta para liberar.
+- Quem gera o boleto é uma decisão de cada empresa: o vendedor, o gerente comercial ou o financeiro.
+
+## Antes de começar
+- As parcelas nascem na aprovação do orçamento ([Aprovar um orçamento](/decor/orcamentos/aprovar-orcamento/)). No exemplo, a venda era à vista no boleto, com uma parcela só.
+- O banco precisa estar ligado ao sistema. O boleto e o Pix dependem de o convênio do banco estar homologado.
+- Os passos 1 a 7 são feitos em **Financeiro › Contas a Receber**. Quem for gerar o boleto precisa ter acesso a essa tela no seu perfil.
+
+## Passo a passo
+
+**Para achar as parcelas no boleto**
+
+1. Abra **Financeiro › Contas a Receber**.
+2. Nos filtros, em **Agente**, escolha **BOLETO BANCARIO**. Em **Conferido**, o exemplo usou **Não**. Em **Tipo de Data**, escolha **Documento**.
+3. Em **De** e **Até**, coloque o mês em que a venda foi feita ou em que os boletos foram liberados para emissão. No exemplo, de 01/11/2026 a 30/11/2026.
+
+   ![Filtros com o agente BOLETO BANCARIO, Conferido Não e data por Documento](./img/emitir-boleto-das-parcelas/01.jpg)
+
+4. Clique no título da coluna **Cliente** para pôr a lista em ordem de cliente. Assim as parcelas de cada cliente ficam juntas e não se misturam com as de outro, mesmo quando o valor é igual.
+
+**Para passar a parcela para o agente do banco**
+
+5. Marque o quadrado da parcela e clique em **Alterar Agente (1)**.
+6. Em **Novo Agente**, escolha o agente do banco (no exemplo, o agente de boleto do banco, com o nome da empresa) e clique em **Alterar 1 documento(s)**. É o mesmo caminho do [Emitir e cancelar boletos pelo convênio](/decor/financeiro/emitir-e-cancelar-boletos-pelo-convenio/). A parcela sai da lista, porque já não está no agente **BOLETO BANCARIO**.
+7. No filtro **Agente**, escolha o agente do banco. A parcela aparece de novo, já com o agente novo.
+
+**Para gerar o boleto**
+
+8. Clique no **Nº Pedido** da parcela. Abre um painel à direita. Clique em **Abrir orçamento →**.
+9. No orçamento, desça até **Parcelas** e clique no ícone do banco, em **Ações**.
+
+   ![Parcelas do orçamento, com o ícone do banco em Ações](./img/emitir-boleto-das-parcelas/02.jpg)
+
+10. Abre a janela **Cobrança Bancária**, com o número da duplicata. Escolha **Boleto** ou **PIX** (QR Code). No exemplo, **Boleto**.
+11. Confira os dados. O **Convênio** vem do agente da parcela (no exemplo, **Santander Cobrança**). O **Vencimento** vem da venda. Mude a data só se for preciso, quando o cliente pedir.
+
+    ![Janela Cobrança Bancária, com o botão Registrar boleto](./img/emitir-boleto-das-parcelas/03.jpg)
+
+12. Clique em **Registrar boleto**. O botão muda para **Emitindo...** e aparece **Processando...**. Espere a tela atualizar.
+
+**Para imprimir ou salvar o boleto**
+
+13. Na parcela, a **Situação** passa a mostrar **Boleto gerado**. Em **Ações**, o ícone do banco dá lugar à impressora e a um segundo ícone, o avião de papel.
+
+    ![Parcela com Boleto gerado e os ícones da impressora e do avião de papel](./img/emitir-boleto-das-parcelas/04.jpg)
+
+14. Clique na impressora. O boleto abre em outra página do navegador, para imprimir em papel ou salvar como PDF.
+
+## O que é importante
+- **O boleto usa o banco do agente.** O agente **BOLETO BANCARIO** ainda não tem banco. Por isso a parcela vai antes para o agente do banco, e a janela usa o convênio desse agente.
+- **O boleto é registrado no banco.** O sistema já está ligado ao banco. A janela descreve o **Boleto** como registrado no banco, com multa e juros, e o **PIX** como QR Code com expiração.
+- **Pix dentro do boleto depende do convênio.** A janela mostra se o boleto aceita pagamento via Pix. No exemplo, **Não**, como definido no cadastro do convênio.
+- **O boleto também pode ser enviado ao cliente por e-mail.**
+- **Quando cancelar um boleto.** A fala cita três motivos: o cliente pagou em espécie, pagou parcelas separadas ou pediu outra forma, como duas vezes em vez de uma. Para cancelar depois de gerado, a fala cita entrar no banco e fazer a baixa do boleto lá dentro. O cancelamento não foi mostrado na tela.
+
+## Boas práticas
+- **Acerte as parcelas na venda, antes do boleto.** As datas, o sinal e a forma de pagamento são entregues por quem vendeu. Se a parcela estiver errada, o boleto sai errado.
+- **Deixe o operacional com o sistema e cuide da cobrança.** Com o boleto registrado e a baixa automática, o trabalho do financeiro passa a ser acompanhar o que está atrasado ([Ler o painel financeiro](/decor/financeiro/ler-o-painel-financeiro/)).
+
+## Perguntas frequentes
+- **Quando usar o Pix em vez do boleto?** Quando a empresa vai esperar o pagamento para liberar a venda. O Pix é gerado pela parcela e vai registrado no banco com o código do orçamento e da parcela. Quando o cliente paga, a parcela também recebe a baixa sozinha.
+- **O sistema gera os boletos sozinho?** Não. Ele registra o boleto no banco e dá a baixa, mas alguém precisa decidir gerar o boleto e conferir o vencimento.
+
+## Veja também
+
+- **Antes:** [Fechar a venda: aprovar o orçamento](/decor/orcamentos/aprovar-orcamento/): a venda foi aprovada, e as parcelas nasceram conforme a forma de pagamento.
+- **Depois:** [Liberar o financeiro da venda](/decor/orcamentos/liberar-e-faturar/): com a parte financeira resolvida, a venda passa para **Liberado**.
+- **Depois:** [Dar baixa num recebimento](/decor/financeiro/dar-baixa-no-recebimento/): o que o cliente pagou fora do boleto e do Pix recebe a baixa à mão.

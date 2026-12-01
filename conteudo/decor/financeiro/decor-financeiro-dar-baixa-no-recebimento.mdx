@@ -1,0 +1,85 @@
+---
+id: decor-financeiro-dar-baixa-no-recebimento
+titulo: "Dar baixa num recebimento"
+resumo: "Registrar que o cliente pagou uma parcela, inteira ou só uma parte."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: recebimentos
+features: [decor.financeiro.contas-receber]
+perfis: [financeiro]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+Registrar que o cliente pagou uma parcela, inteira ou só uma parte.
+
+## Quando usar
+- **Quando o cliente paga fora do boleto e do Pix do convênio.** Por exemplo: o sinal pago por depósito, o pagamento no cartão pelo link, o pagamento em dinheiro.
+- Costuma ser o financeiro, que passa a ver as parcelas da venda depois da liberação.
+
+## Antes de começar
+- A parcela precisa estar em **Contas a Receber**. As contas a receber da venda nascem na liberação financeira ([Criar a O.S., liberar e faturar o orçamento](/decor/orcamentos/liberar-e-faturar/)).
+
+## Passo a passo
+
+**Para encontrar a parcela**
+
+1. Abra **Financeiro › Contas a Receber**.
+2. Encontre as parcelas do cliente. Use **Busca** (pedido ou cliente) e os botões de **Situação**: **Em Aberto**, **Vencidos**, **Parciais** e **Pagos**.
+3. Arraste a lista para a direita até a coluna **Ações** e clique em **✓**.
+
+   ![Lista de parcelas, com a coluna Ações](./img/dar-baixa-no-recebimento/01.jpg)
+
+**Para registrar o recebimento**
+
+4. Na janela **Registrar Recebimento**, confira a **Data do Recebimento**. Em **Banco**, escolha para qual banco a baixa vai. Em **Forma de Recebimento**, escolha como o cliente pagou: boleto, depósito, Pix, cartão.
+
+   ![Janela Registrar Recebimento](./img/dar-baixa-no-recebimento/02.jpg)
+
+5. Em **Valor Recebido**:
+   - **Baixa total:** deixe o valor que já vem preenchido.
+   - **Baixa parcial:** digite o valor que chegou. A janela avisa quanto vai restar em aberto.
+
+   ![Baixa parcial, com o aviso de quanto vai restar](./img/dar-baixa-no-recebimento/03.jpg)
+
+6. Clique em **Confirmar Recebimento**.
+7. Veja o resultado:
+   - **Baixa total:** a parcela sai da lista. Para vê-la, ligue o botão **Pagos**.
+   - **Baixa parcial:** a linha fica laranja, com a situação **Parcial** e o saldo que falta receber.
+
+   ![Linha com situação Parcial](./img/dar-baixa-no-recebimento/04.jpg)
+
+**Para receber o restante**
+
+8. Na linha **Parcial**, clique em **✓** de novo. A janela mostra o **Já recebido** e o **Saldo pendente**, e o **Valor Recebido** já vem com o saldo. Clique em **Confirmar Recebimento**.
+
+**Para ver ou desfazer uma baixa**
+
+9. Em **Ações**, clique no olho para ver os detalhes da parcela. Se as baixas não aparecerem, atualize a página.
+10. Em **Baixas**, confira cada baixa registrada. Para desfazer uma delas, clique em **Estornar**.
+
+    ![Baixas já registradas, cada uma com o botão Estornar](./img/dar-baixa-no-recebimento/05.jpg)
+
+11. Numa linha já paga, você também pode estornar pelo **↩**, em **Ações**.
+
+## O que é importante
+- **Total e parcial seguem o mesmo caminho.** Para a baixa total, não tem diferença: é só dar a baixa completa.
+- **Parcial fica laranja.** A situação vira Parcial porque ainda há saldo a receber.
+- **Cada baixa fica registrada.** Nos detalhes da parcela aparece cada uma: a primeira e a segunda, com o restante.
+- **A baixa pode ser desfeita.** Ao estornar, a parcela volta para a situação em que estava.
+- **No cartão, a taxa já vem prevista.** A taxa de cada parcelamento fica cadastrada na forma de pagamento, e o sistema separa sozinho a taxa do valor líquido que vai ser recebido.
+
+## Perguntas frequentes
+- **O cliente pagou o boleto. Preciso dar a baixa?** Não, se o boleto ou o Pix foi gerado pelo sistema ([Emitir o boleto das parcelas](/decor/financeiro/emitir-boleto-das-parcelas/)): a baixa é automática quando o cliente paga. Isso depende de o convênio do banco estar homologado.
+- **Dar baixa é o mesmo que conciliar?** São passos diferentes. Dar baixa registra que a parcela foi paga. Conciliar é conferir o extrato do banco com o que já está lançado no sistema ([Conciliar o banco pelo arquivo OFX](/decor/financeiro/conciliar-pelo-arquivo-ofx/)).
+
+## Veja também
+
+- **Antes:** [Liberar o financeiro da venda](/decor/orcamentos/liberar-e-faturar/): a venda foi liberada.
+- **Depois:** [Conciliar o banco pelo arquivo OFX](/decor/financeiro/conciliar-pelo-arquivo-ofx/): com o arquivo do banco em mãos.

@@ -1,0 +1,46 @@
+---
+id: decor-cadastros-cadastrar-forma-de-pagamento
+titulo: "Cadastrar uma forma de pagamento"
+resumo: "Crie a condição de pagamento, com parcelas, prazos, descontos e taxas, que o vendedor escolhe no orçamento."
+tipo: procedimento
+produto: [decor]
+modulo: cadastros
+atividade: cadastros
+features: [decor.comercial.cadastro.formaspagamento]
+perfis: [administrador, financeiro]
+tags: []
+relacionados: [decor-cadastros-cadastros-de-apoio-do-comercial]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 1
+---
+
+## Antes de começar
+
+- Permissão necessária: **Formas de Pagamento › Criar** (e **Editar** para mudar).
+
+## Passo a passo
+
+1. Abra **Comercial › Cadastro › Formas de Pagamento** e clique em **Nova Condição**.
+2. **Identificação:**
+   - **Código** (até 5 caracteres, como "A30"). Ele não muda depois.
+   - **Descrição**, como "À Vista" ou "30/60/90 dias".
+   - **Situação**, **Gera Financeiro** (**Sim** ou **Não**), **Prazo base** (**Pedido** ou **Nota**), **Agente** e **Qtd Parcelas**.
+3. **Parcelas:** para a **Entrada** e cada parcela, informe o **% Valor** e o **Prazo (dias)**.
+4. **Descontos e Acréscimos:** informe, se houver, **% Desconto máx.**, **% Desconto**, **% Acréscimo financeiro**, **% Taxa bancária**, **% Depreciação** e **Valor mín. parcela**.
+5. **Opções:** ajuste **Atualiza correntista**, **Todo pedido**, **Exige depósito**, **Manter positivo** e **Baixa automática**.
+6. Clique em **Criar condição**.
+
+## O que é importante
+
+- **A taxa de cada parcelamento no cartão fica aqui.** O sistema usa a taxa para separar o valor líquido no recebimento ([Dar baixa num recebimento](/decor/financeiro/dar-baixa-no-recebimento/)).
+- **Para tirar uma condição de uso, deixe-a Inativa** em vez de excluir.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Código é obrigatório" ou "Descrição é obrigatória" | Preencha os dois campos. |
+| "Condição 'X' já existe" | Use outro código. |

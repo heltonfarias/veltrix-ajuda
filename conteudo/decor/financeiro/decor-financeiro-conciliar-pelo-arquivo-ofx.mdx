@@ -1,0 +1,72 @@
+---
+id: decor-financeiro-conciliar-pelo-arquivo-ofx
+titulo: "Conciliar o banco pelo arquivo OFX"
+resumo: "Conciliar é conferir o extrato que o banco manda com o que está lançado no sistema."
+tipo: procedimento
+produto: [decor]
+modulo: financeiro
+atividade: bancos
+features: [decor.financeiro.conciliacao]
+perfis: [financeiro]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 10
+---
+
+Conciliar é conferir o extrato que o banco manda com o que está lançado no sistema. Você traz para o sistema o arquivo OFX do extrato do banco e vê, para cada transação, o que o sistema encontrou de lançamento correspondente.
+
+## Quando usar
+- Quando o extrato do banco do período estiver disponível em OFX.
+- Costuma ser o financeiro.
+
+## Antes de começar
+- Tenha o arquivo OFX do extrato do banco. O extrato pode sair em Excel, em PDF ou em OFX, e o OFX vem em duas versões: Money 98/99 e Money 2000 ou superior. No exemplo, foi usado o **Money 2000 ou superior**.
+
+## Passo a passo
+
+**Para importar o arquivo**
+
+1. Abra **Financeiro › Conciliação Bancária**.
+
+   ![Conciliação Bancária no menu Financeiro](./img/conciliar-pelo-arquivo-ofx/01.jpg)
+
+2. Em **Banco**, escolha o banco do arquivo.
+3. Clique em **Importar OFX**. Escolha o arquivo no computador e clique em **Abrir**.
+
+   ![Banco escolhido e o botão Importar OFX](./img/conciliar-pelo-arquivo-ofx/02.jpg)
+
+4. O botão mostra **Importando...**. Quando termina, a tela avisa quantas transações entraram. No exemplo: **6 nova(s) transação(ões) importada(s); 0 já existente(s) ignorada(s).**
+
+   ![Aviso da importação e os totais de pendentes, com e sem sugestão](./img/conciliar-pelo-arquivo-ofx/03.jpg)
+
+**Para conferir as sugestões**
+
+5. Confira os totais **Pendentes**, **Com Sugestão** e **Sem Sugestão**. No exemplo, foram 6 pendentes: 4 com sugestão e 2 sem.
+6. Confira a lista. Cada linha traz a data, o tipo (**Saída** ou **Entrada**), o valor, a descrição que veio do banco e a **Sugestão** do sistema.
+
+   ![Lista das transações importadas, com a sugestão de cada uma](./img/conciliar-pelo-arquivo-ofx/04.jpg)
+
+7. Veja o que aparece em **Sugestão**:
+   - **Baixar em Contas a Pagar**, com o nome do fornecedor;
+   - **Lançamento já no banco**, com o número do documento e o fornecedor;
+   - **Sem sugestão**, quando o sistema não encontrou nada.
+8. As linhas com sugestão já vêm marcadas, e aparece o botão **Confirmar selecionados (4)**, ao lado de **Importar OFX**. As linhas **Sem sugestão** vêm desmarcadas.
+
+## O que é importante
+- **O sistema cruza o arquivo com o que já está lançado.** Ao importar, ele junta o que veio no arquivo com o que já está no sistema e mostra a sugestão de cada transação que encontrou.
+- **O aviso separa o que é novo do que já existia.** A tela conta as transações novas e as já existentes, que são ignoradas.
+- **Sem sugestão, o acerto é à mão.** Quando o sistema não encontra nada, a linha fica **Sem sugestão**, e é preciso fazer o acerto manualmente.
+- **Se o frete é lançado separado do valor total da nota,** a saída do frete fica sem sugestão: o sistema não encontra um lançamento com o mesmo valor.
+- **Se o banco lança a entrada dos boletos num valor só** (uma entrada, não uma por cliente), essa entrada fica sem sugestão.
+- **Quando o banco separa os boletos por cliente, o sistema encontra.** Se o banco lança cada boleto separado, por cliente, a sugestão aparece.
+
+## Perguntas frequentes
+- **Conciliar é o mesmo que dar baixa?** São passos diferentes. Dar baixa registra que uma conta foi recebida ou paga ([Dar baixa num recebimento](/decor/financeiro/dar-baixa-no-recebimento/), [Pagar uma conta e conferir](/decor/financeiro/pagar-conta-e-conferir/)). Conciliar confere os lançamentos do sistema com o extrato do banco.
+
+## Veja também
+
+- **Antes:** [Trabalhar o extrato bancário](/decor/financeiro/trabalhar-o-extrato-bancario/): o extrato do sistema, com o que foi lançado em cada banco.

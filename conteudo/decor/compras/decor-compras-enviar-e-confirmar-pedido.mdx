@@ -17,6 +17,11 @@ status: publicado
 ordem: 3
 ---
 
+## Quando usar
+
+- Logo depois de criar o pedido ([Criar o pedido de compra](/decor/compras/criar-pedido-de-compra/)): ele nasce em **Novo**.
+- De novo a cada resposta do fornecedor, para avançar o status até **Validado**.
+
 ## Antes de começar
 
 - Permissão necessária: **Pedidos de Compra › Editar**. Para cancelar, **Pedidos de Compra › Cancelar**.
@@ -98,3 +103,15 @@ O pedido passa para **Cancelado**, e os itens voltam ao Painel de Compras, pront
 | O botão **Enviar ao Fornecedor** não aparece | Ele só aparece com o pedido em **Novo**. |
 | O botão **Cancelar Pedido** não aparece | O pedido já passou de **Enviado**, ou falta a permissão **Pedidos de Compra › Cancelar**. |
 | "Não é possível cancelar: o pedido possui chegadas de itens registradas" | Já há chegada registrada no pedido. Ele não pode mais ser cancelado. |
+
+## Boas práticas
+
+- **Mantenha o status em dia.** Quando chega uma nota fiscal, é pelo status que se sabe quais pedidos estão esperando material e a qual deles a nota pertence.
+- **Mandar o PDF por e-mail também serve.** O envio pelo sistema manda ao fornecedor um formulário para responder, e nem todo fornecedor está acostumado com isso. Dá para baixar o PDF do pedido, mandar por e-mail como sempre e depois avançar o status à mão.
+- **Pedido feito no sistema do fornecedor: o pedido de compra é o espelho.** Quando o fornecedor tem sistema próprio de pedidos, o pedido não é enviado pelo Veltrix. Ele fica como o registro interno e precisa estar igual ao que foi feito lá. Anote nas observações do pedido o número que o fornecedor deu, para acompanhar por ele. A chegada do material se registra do mesmo jeito dos outros pedidos ([Registrar a chegada da nota de compra](/decor/compras/registrar-chegada/)).
+
+## Perguntas frequentes
+
+- **O que o fornecedor recebe pelo Enviar ao Fornecedor?** Um e-mail com um formulário para dizer se atende o pedido todo, só uma parte ou nada. A resposta volta para o pedido. O envio sai do e-mail da empresa, que precisa estar configurado no sistema.
+- **Para que serve o e-mail da transportadora?** Quando a transportadora recebe a mercadoria, ela responde com a nota fiscal anexa, confirmando que a mercadoria saiu. Também dá para pôr ali o próprio e-mail, para receber uma cópia.
+- **Quem liberou a compra precisa assinar o pedido?** Não é obrigatório: liberar na OS já é o aval de quem liberou. Se a empresa quiser a assinatura no papel, baixe o PDF do pedido e imprima.

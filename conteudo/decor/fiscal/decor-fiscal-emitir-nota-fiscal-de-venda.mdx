@@ -1,0 +1,120 @@
+---
+id: decor-fiscal-emitir-nota-fiscal-de-venda
+titulo: "Emitir a nota fiscal de venda"
+resumo: "Emitir a nota fiscal de venda e acompanhá-la até a autorização da SEFAZ."
+tipo: procedimento
+produto: [decor]
+modulo: fiscal
+atividade: emissao
+features: [decor.fiscal.monitor, decor.comercial.cadastro.pessoas]
+perfis: [faturista]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 1
+---
+
+Emitir a nota fiscal de venda e acompanhá-la até a autorização da SEFAZ. Este guia mostra a nota preenchida no **Monitor Fiscal** e conferida com o total do orçamento. A nota também pode sair direto da venda ou do protocolo de entrega: aí os dados são copiados, sem redigitar.
+
+## Quando usar
+- **Pela venda.** Com a venda liberada, aparece nela o botão **Faturar** ([Criar a O.S., liberar e faturar o orçamento](/decor/orcamentos/liberar-e-faturar/)). A nota sai do orçamento inteiro, e a venda passa para **Faturado**.
+- **Pelo protocolo de entrega.** Cada entrega tem a sua nota, só com os itens daquela entrega. A venda passa sozinha para **Faturado** quando todos os itens tiverem sido faturados. É o jeito recomendado quando a venda é entregue em partes, porque não se fatura o orçamento inteiro de uma vez. O passo a passo vai estar no guia FIS-08 · Faturar a entrega pelo protocolo.
+- **Para entrega futura.** Quando o cliente paga agora e só vai receber depois, sai do orçamento a nota de entrega futura.
+- **Pela Nova Nota, como neste guia.** É a nota avulsa, com os itens digitados um a um no **Monitor Fiscal**.
+
+## Passo a passo
+
+**Para conferir o cadastro do cliente**
+
+1. Em **Comercial › Pessoas**, pesquise o cliente e clique no lápis para abrir **Editar Pessoa**.
+2. Verifique se está tudo preenchido: **CPF** ou **CNPJ**, **Número**, **Cód. Município IBGE** e os demais complementos.
+
+   ![Número e código do município no cadastro do cliente](./img/emitir-nota-fiscal-de-venda/01.jpg)
+
+**Para preencher a identificação da nota**
+
+3. Abra **Fiscal › Monitor Fiscal** e clique em **Nova Nota**. Abre a tela **Nova Nota Fiscal Avulsa**, na aba **Identificação**.
+4. Em **Natureza da Operação**, busque e selecione a operação, como venda ou devolução. Em muitos casos é venda.
+5. Preencha **Qtde. de Volumes**. A **Chave da NF-e Referenciada** só entra se houver: a tela cita devolução, retorno, complemento ou ajuste.
+6. Se quiser, preencha **CFOP / Regras de Emissão**. O CFOP fica definido para todos os itens que entrarem depois.
+7. Se quiser, preencha **Valor do Frete (R$)**. A tela informa que o valor é rateado entre os itens e somado ao total.
+8. Escolha a **Modalidade do Frete**, por exemplo **Transporte Próprio por conta do Destinatário**. Nas outras modalidades, você também pode informar a **Transportadora**.
+
+   ![Aba Identificação preenchida](./img/emitir-nota-fiscal-de-venda/02.jpg)
+
+9. Avance para a aba **Destinatário**. Na nota inteira, dá para avançar de dois jeitos: pelo botão **Próximo**, no fim da tela, ou clicando na aba, no alto.
+
+**Para escolher o destinatário**
+
+10. Em **Buscar Cliente Cadastrado**, digite o nome e selecione o cliente. Os campos são preenchidos automaticamente com o que está no cadastro, inclusive o **E-mail (para envio automático do DANFE)**.
+11. Avance para a aba **Itens**.
+
+**Para lançar os itens**
+
+12. Clique em **Adicionar Primeiro Item**. Para os itens seguintes, o botão é **Adicionar Item**.
+13. Em **Produto (buscar por código ou descrição)**, digite e selecione o produto. O **NCM** é preenchido automaticamente. Ajuste a **Descrição**, se precisar.
+14. Preencha o **CFOP** de cada item. Ele pode mudar de um item para outro. Numa venda para fora do estado, por exemplo: 6.101 para produção do estabelecimento e 6.102 para item de terceiros.
+15. Informe **Quantidade**, **Unidade** (por metro, metro linear ou item) e **Valor Unitário**.
+16. Selecione o **CSOSN** (no exemplo, 102) e clique em **Confirmar Item**.
+
+    ![Dados do item](./img/emitir-nota-fiscal-de-venda/03.jpg)
+
+17. Compare o **Total NF** com o total do orçamento. Se a nota estiver um centavo acima, clique no lápis do item, reduza o centavo em **Valor Unitário** e clique em **Confirmar Item**.
+
+    ![Itens da nota, com o Total NF e o lápis de cada item](./img/emitir-nota-fiscal-de-venda/04.jpg)
+
+**Para salvar e emitir**
+
+18. Na aba **Informações**, use **Informações Complementares** se precisar: número da obra, alguma informação pedida pelo cliente, número do pedido.
+19. Clique em **Salvar Rascunho**. O status da nota muda para **Rascunho**.
+20. Para emitir, clique em **Emitir Nota**. O selo no alto da nota muda de **Rascunho** para **Enviada para SEFAZ**.
+
+    ![Nota em rascunho, com o botão Emitir Nota](./img/emitir-nota-fiscal-de-venda/05.jpg)
+
+21. Volte ao **Monitor Fiscal** e aguarde a atualização. A nota segue para a SEFAZ. Para voltar, clique em **Monitor Fiscal**, no alto da nota.
+
+    ![Nota enviada para a SEFAZ, com o atalho de volta ao Monitor Fiscal](./img/emitir-nota-fiscal-de-venda/06.jpg)
+
+**Para acompanhar até a autorização**
+
+22. No **Monitor Fiscal**, a nota aparece com o status **Enviando**, e o cartão **Enviando** mostra quantas notas aguardam a SEFAZ. Para não esperar a atualização automática, clique em **Atualizar**.
+
+    ![Cartões do Monitor Fiscal e o botão Atualizar](./img/emitir-nota-fiscal-de-venda/07.jpg)
+
+23. Quando a SEFAZ autoriza, o status muda para **Autorizada**. A linha passa a mostrar a **Chave de Acesso** e o **Protocolo**, que ficam vazios enquanto a nota está em **Enviando**.
+
+    ![Nota enviando, sem chave, e nota autorizada, com chave e protocolo](./img/emitir-nota-fiscal-de-venda/08.jpg)
+
+24. Na ponta direita da linha da nota autorizada, use os ícones:
+    - o verde, de documento, baixa o DANFE, para imprimir ou salvar em PDF;
+    - o avião de papel envia a nota por e-mail;
+    - o X vermelho cancela a nota ([Corrigir uma nota rejeitada ou cancelar uma nota](/decor/fiscal/corrigir-ou-cancelar-nota/));
+    - as setas em círculo consultam a nota na SEFAZ de novo, como uma nova atualização;
+    - o de copiar copia a nota, com os itens e o cliente.
+
+## O que é importante
+- **A nota não sai sozinha.** O sistema deixa a nota pronta, mas quem emite decide antes o endereço, a transportadora e os volumes. Antes de transmitir, ainda dá para mudar um dado, um item ou o NCM.
+- **O total da nota precisa ser igual ao do orçamento.** Um centavo de diferença pode ser ajustado sem problema.
+- **O número do endereço é obrigatório.** Se não houver número, escreva SN, de "sem número".
+- **Salvar não é emitir.** Em rascunho, a nota fica sem chave de acesso e sem protocolo. Para emitir, é preciso clicar em **Emitir Nota**.
+- **O Monitor Fiscal atualiza sozinho a cada 30 segundos.** Os cartões mostram onde cada nota está: **Rascunho**, **Enviando**, **Autorizadas**, **Rejeitadas**, **Denegadas** e **Canceladas**. Se a nota for rejeitada, siga o [Corrigir uma nota rejeitada ou cancelar uma nota](/decor/fiscal/corrigir-ou-cancelar-nota/).
+- **A nota passa por Enviando antes de ficar Autorizada.** Depois de **Emitir Nota**, ela entra na fila da SEFAZ, e a tela avisa que a autorização vem em instantes. No exemplo, levou menos de meio minuto.
+- **Finalidade / Tipo vem da operação.** No exemplo, com a natureza venda e sem chave referenciada, ficou **Normal · Saída**.
+- **A unidade vem do cadastro do produto, como o NCM.** Se houver desconto, ele entra em **Desconto (R$)**, no próprio item.
+- **No exemplo, o CFOP foi 5.102 nos dois itens.** Eram itens de terceiros, não produzidos pela loja.
+
+## Boas práticas
+- **Confira as primeiras notas com a contabilidade.** No começo, valide nota a nota: emita, confira com a contabilidade e só depois siga com as outras. Dá até para gerar faturamentos de teste e conferir a nota antes de transmitir.
+
+## Perguntas frequentes
+- **Preciso repartir o desconto item a item antes de emitir?** Não, na nota que sai da venda ou do protocolo. O sistema já distribui o desconto, o frete e o imposto entre os itens, e o valor líquido de cada item é o que vai para a nota.
+- **Dá para usar as regras fiscais do sistema antigo?** Dá, mas elas precisam ser parametrizadas de novo, porque a lógica de cálculo muda, e uma regra trazida pronta pode entrar em conflito com a do sistema. O recomendado é começar pelas operações padrão (venda, venda futura, devolução e remessa para conserto) e cadastrar as outras conforme a necessidade.
+
+## Veja também
+
+- **Antes:** [Liberar o financeiro da venda](/decor/orcamentos/liberar-e-faturar/): a parte financeira da venda foi resolvida.
+- **Antes:** [Gerar o protocolo de entrega](/decor/logistica/criar-entrega/): na nota por entrega, é do protocolo que a nota sai.
+- **Depois:** [Corrigir uma nota rejeitada ou cancelar uma nota](/decor/fiscal/corrigir-ou-cancelar-nota/): se a SEFAZ rejeitar a nota, ou se for preciso cancelá-la.

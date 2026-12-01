@@ -1,0 +1,70 @@
+---
+id: decor-fiscal-corrigir-ou-cancelar-nota
+titulo: "Corrigir uma nota rejeitada ou cancelar uma nota"
+resumo: "Ver o erro informado depois de emitir a nota, corrigir o que estava errado e retransmitir a nota."
+tipo: procedimento
+produto: [decor]
+modulo: fiscal
+atividade: emissao
+features: [decor.fiscal.monitor]
+perfis: [faturista]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+Ver o erro informado depois de emitir a nota, corrigir o que estava errado e retransmitir a nota. Ou cancelar uma nota já autorizada, informando o motivo.
+
+## Quando usar
+- **Para corrigir:** a nota foi emitida ([Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/)) e aparece em **Rejeitadas** no **Monitor Fiscal**.
+- **Para cancelar:** a nota já foi autorizada, mas foi emitida de forma incorreta.
+
+## Passo a passo
+
+**Para corrigir uma nota rejeitada**
+
+1. Depois de emitir a nota, abra **Fiscal › Monitor Fiscal** e veja a coluna **Status** da nota. A tela também tem o cartão e a aba **Rejeitadas**.
+
+   ![Cartões e abas do Monitor Fiscal](./img/corrigir-ou-cancelar-nota/01.jpg)
+
+2. Leia o que está descrito. O status informa qual foi o erro.
+3. Clique no lápis, na ponta direita da linha, para editar a nota. Se ele não aparecer, role a tabela para a direita.
+
+   ![Coluna Status e lápis na ponta da linha](./img/corrigir-ou-cancelar-nota/02.jpg)
+
+4. Corrija na aba em que está o erro: **Identificação**, **Destinatário**, **Itens** ou **Informações**. São as abas do [Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/).
+5. Depois das alterações, retransmita a nota.
+
+**Para cancelar uma nota**
+
+6. Em **Fiscal › Monitor Fiscal**, encontre a nota. Na ponta direita da linha, clique no **X** vermelho, que cancela a nota na SEFAZ.
+
+   ![Nota autorizada e o X vermelho na ponta da linha](./img/corrigir-ou-cancelar-nota/03.jpg)
+
+7. Na janela **Cancelar Nota Fiscal**, escreva em **Justificativa** por que a nota está sendo cancelada. No exemplo: nota emitida de forma incorreta.
+
+   ![Janela Cancelar Nota Fiscal, com a justificativa](./img/corrigir-ou-cancelar-nota/04.jpg)
+
+8. Clique em **Cancelar no SEFAZ**. O sistema pede o cancelamento à SEFAZ, e o Monitor Fiscal atualiza do mesmo jeito que na emissão ([Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/)).
+
+## O que é importante
+- **O status informa o erro.** Exemplos: erro de CFOP, erro de código do IBGE, CFOP de saída numa nota de entrada ou o contrário.
+- **Leia antes de corrigir.** A correção é feita na aba que tem o erro.
+- **A própria nota é editada e retransmitida.** Isso é feito depois das alterações.
+- **O cancelamento não pode ser desfeito.** A janela avisa que ele é enviado à SEFAZ e não tem volta.
+- **O motivo é obrigatório.** A **Justificativa** pede no mínimo 15 caracteres, e a tela mostra a contagem.
+
+## Boas práticas
+- **Confira antes de transmitir.** Antes de transmitir, dá para conferir a nota e mudar um dado, um item ou o NCM. Nas primeiras notas, confira uma a uma com a contabilidade ([Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/)).
+
+## Perguntas frequentes
+- **E quando é preciso devolver uma mercadoria?** Devolução é outra operação, não um cancelamento. O sistema tem um controle de devoluções que parte da nota de entrada: localize a nota e o item, e diga ao sistema se vai devolver ou mandar em remessa. Ele gera a nota e controla o saldo daquela nota de entrada.
+
+## Veja também
+
+- **Antes:** [Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/): a nota foi emitida e enviada à SEFAZ.
+- **Depois:** [Exportar as notas para a contabilidade](/decor/fiscal/exportar-notas-para-contabilidade/): as notas do período vão para a contabilidade.

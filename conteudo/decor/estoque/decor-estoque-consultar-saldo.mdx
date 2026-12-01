@@ -1,0 +1,50 @@
+---
+id: decor-estoque-consultar-saldo
+titulo: "Consultar o saldo de estoque"
+resumo: "Veja o saldo, o reservado e o disponível de cada produto e encontre o que está acabando."
+tipo: procedimento
+produto: [decor]
+modulo: estoque
+atividade: consulta
+features: [decor.estoque]
+perfis: [estoque, gestor]
+tags: []
+relacionados: [decor-estoque-como-funciona-o-estoque, decor-estoque-cancelar-reserva]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+## Antes de começar
+
+- Permissão necessária: **Saldo › Visualizar**.
+
+## Passo a passo
+
+1. Abra **Estoque › Saldo**. A tela abre no local principal (marcado com ★).
+2. Em **Local**, escolha outro local, se precisar.
+3. Para achar um produto, digite o código ou a descrição em **Buscar por código ou descrição...**.
+4. Para ver só o que pede atenção, clique num cartão do topo:
+   - **Abaixo do mínimo**: produtos abaixo do estoque mínimo.
+   - **Sem estoque disponível**: produtos esgotados.
+   - **Total de produtos** volta a lista inteira. Clique de novo no cartão ativo, ou em **Limpar filtro**, para desfazer.
+5. Leia as colunas **Saldo Atual**, **Reservado**, **Disponível**, **Mínimo** e **Status**. Clique no título de uma coluna para ordenar.
+
+## Para ver de onde vem a reserva
+
+Clique na linha de um produto com **Reservado** maior que zero. Abre **Reservado em**, com a origem, o documento (orçamento ou venda), a data, a expiração e a quantidade. O documento tem link para o orçamento.
+
+## Resultado esperado
+
+A lista mostra o saldo atual. Ela se atualiza sozinha a cada 30 segundos, e o rodapé resume quantos produtos estão **abaixo do mínimo** ou **esgotados**.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nenhum produto no estoque" | Ainda não há movimentação. Registre uma entrada em **Movimentações** ([Registrar uma movimentação ou transferência](/decor/estoque/registrar-movimentacao-ou-transferencia/)). |
+| "Nenhum produto neste filtro" | Limpe o filtro do cartão ou a busca. |
+| Um produto não aparece | Confira se o cadastro dele tem **Controla estoque** em **Sim** e se você está no local certo. |
+| "Não foi possível carregar as reservas." | Feche e abra a linha de novo. Se persistir, atualize a página. |

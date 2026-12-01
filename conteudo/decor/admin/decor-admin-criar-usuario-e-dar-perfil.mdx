@@ -1,0 +1,59 @@
+---
+id: decor-admin-criar-usuario-e-dar-perfil
+titulo: "Criar um usuário e dar o perfil"
+resumo: "Cadastre uma pessoa na empresa e escolha o perfil que define o que ela pode fazer."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: usuarios
+features: [decor.admin.usuarios]
+perfis: [administrador]
+tags: []
+relacionados: [decor-admin-ajustar-perfil-de-acesso, decor-admin-desativar-ou-reativar-usuario, decor-admin-alterar-senha-de-usuario]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 3
+---
+
+## Antes de começar
+
+- Permissão necessária: **Usuários › Criar** (e **Editar** para mudar um cadastro).
+- O perfil que a pessoa vai ter já deve existir e estar **Ativo** ([Ajustar um perfil de acesso](/decor/admin/ajustar-perfil-de-acesso/)).
+
+## Passo a passo
+
+1. Abra **Administração › Usuários**.
+2. Clique em **Novo Usuário**.
+3. Preencha:
+   - **Nome completo**.
+   - **E-mail**: ele também é o login da pessoa.
+   - **Senha**, com 6 caracteres ou mais.
+   - **Perfil**: a lista mostra só os perfis ativos.
+   - **WhatsApp** (opcional), com DDD. A tela mostra **✓ Válido para WhatsApp** quando o número está certo.
+4. Clique em **Criar Usuário**.
+
+## Para trocar o perfil, o nome ou o WhatsApp depois
+
+1. Na linha do usuário, clique no ícone **Editar**.
+2. Altere o **Perfil** ou os outros campos. Em **Colaborador (Vendedor)**, vincule o usuário a um colaborador, se for o caso.
+3. Clique em **Salvar**.
+
+## Resultado esperado
+
+O usuário aparece na lista como **Ativo** e consegue entrar com o e-mail e a senha. A mudança de perfil vale no próximo login da pessoa.
+
+## O que é importante
+
+- **E-mail que já existe em outra empresa não muda a senha.** O sistema só vincula a pessoa à empresa atual e mantém a senha que ela já tem.
+- **Alterar o e-mail em Editar não altera o login.** Muda apenas o cadastro na empresa.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Usuário já está vinculado a esta empresa" | A pessoa já tem cadastro aqui. Procure pelo nome ou e-mail na lista; se estiver **Inativo**, reative em **Editar**. |
+| "Selecione um perfil" | Escolha um perfil na lista. Se o perfil desejado não aparece, ele está **Inativo** ou não existe. |
+| "Informe um e-mail válido — ele também será usado como login" | Use um e-mail completo. |
+| "Telefone inválido: Deve ter DDD + 8 ou 9 dígitos" | Informe DDD e número. Celular começa com 9 depois do DDD. |

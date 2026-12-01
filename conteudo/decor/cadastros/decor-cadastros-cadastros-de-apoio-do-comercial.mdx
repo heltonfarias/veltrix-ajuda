@@ -1,0 +1,37 @@
+---
+id: decor-cadastros-cadastros-de-apoio-do-comercial
+titulo: "Cadastros de apoio do comercial"
+resumo: "Para que serve e como preencher Procedências, Situações, Tipos de Produto, Ocorrências, Categorias, Colaboradores e Filiais."
+tipo: referencia
+produto: [decor]
+modulo: cadastros
+atividade: cadastros
+features: [decor.comercial.cadastro.procedencias, decor.comercial.cadastro.situacoes, decor.comercial.cadastro.tiposproduto, decor.comercial.cadastro.ocorrencias, decor.admin.categorias, decor.admin.colaboradores, decor.admin.filiais]
+perfis: [administrador]
+tags: []
+relacionados: [decor-cadastros-cadastrar-forma-de-pagamento]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 2
+---
+
+Todos estes cadastros seguem o mesmo jeito: abra a tela em **Comercial › Cadastro**, use a busca, clique em **Novo ...** para criar, no lápis para editar e na lixeira para excluir. Cada um exige a permissão **Criar**, **Editar** ou **Excluir** da própria tela.
+
+| Cadastro | Para que serve | Campos principais |
+|---|---|---|
+| **Procedências** | Origem dos clientes e oportunidades (indicação, site, redes sociais). | **Descrição** (obrigatória). O código é gerado pelo sistema. |
+| **Situações** | Situações do orçamento no funil. | **Código** (até 15, não muda), **Descrição**, **Utilizar**, **Dias para vencer**, **Ocorrência** e **Exibir no Painel de Fluxos / Fluxo de Venda**. |
+| **Tipos de Produto** | Classificação dos produtos. É o que liga um produto ao fluxo de pós-venda. | **Código** (até 3) e **Descrição**. |
+| **Ocorrências** | Tipos de ocorrência de venda, pós-venda e cronograma, usadas nas tarefas dos fluxos e nos formulários. | **Descrição**, **Tipo** (**Venda**, **Pós-Venda** ou **Cronograma**), **Envia Mensagem** e **Mensagem**. |
+| **Categorias** | Categorias de fornecedores e pessoas. | **Código** (até 3), **Descrição** e **Tipo Pessoa** (J ou F). |
+| **Colaboradores** | Equipe interna, vendedores e comissão. | **Nome**, **E-mail**, **Comissão (%)**, **Situação** e **Filial**. |
+| **Filiais** | Unidades da empresa. | **Código** (até 3, não muda), **Nome da Filial**, **CNPJ**, endereço e dados bancários. |
+
+## O que é importante
+
+- **O código não muda depois de criado** em Situações, Tipos de Produto, Categorias e Filiais. Confira antes de salvar.
+- **Código repetido é recusado**, com a mensagem "Código 'X' já existe" (ou "Filial com código 'X' já existe").
+- **A exclusão não verifica se o registro está em uso.** Antes de excluir, confira onde ele é usado. Para pausar sem perder o histórico, prefira marcar como **Inativo** onde houver o campo **Situação**.
+- **Um colaborador é ligado ao usuário** em **Administração › Usuários**, campo **Colaborador (Vendedor)** ([Criar um usuário e dar o perfil](/decor/admin/criar-usuario-e-dar-perfil/)). É por esse vínculo que o vendedor enxerga os próprios orçamentos nos relatórios.

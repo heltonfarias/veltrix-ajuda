@@ -1,0 +1,46 @@
+---
+id: decor-fiscal-inutilizar-numeracao
+titulo: "Inutilizar numeração"
+resumo: "Avisar a SEFAZ de que um intervalo de números de nota não será utilizado."
+tipo: procedimento
+produto: [decor]
+modulo: fiscal
+atividade: emissao
+features: [decor.fiscal.monitor]
+perfis: [faturista]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 3
+---
+
+Avisar a SEFAZ de que um intervalo de números de nota não será utilizado.
+
+## Quando usar
+- Quando um intervalo de números de nota, de um modelo e de uma série, não vai ser usado, e a SEFAZ precisa ser avisada disso.
+
+## Passo a passo
+1. Em **Fiscal › Monitor Fiscal**, marque a nota fiscal na lista.
+2. Clique em **Inutilizar**, no alto da tela.
+
+   ![Nota marcada e botão Inutilizar](./img/inutilizar-numeracao/01.jpg)
+
+3. Na janela **Inutilizar Numeração**, confira **Modelo** e **Série** e preencha **Número Inicial** e **Número Final**.
+4. Escreva a **Justificativa**, com no mínimo 15 caracteres.
+
+   ![Janela Inutilizar Numeração](./img/inutilizar-numeracao/02.jpg)
+
+5. Clique em **Inutilizar no SEFAZ** para concluir.
+
+## O que é importante
+- **A janela pede um intervalo de números.** O texto dela diz que comunica ao SEFAZ que o intervalo não será utilizado.
+- **A justificativa tem mínimo de 15 caracteres.** A própria janela conta os caracteres digitados.
+- **O último botão comunica a SEFAZ.** Ele se chama **Inutilizar no SEFAZ**.
+
+## Veja também
+
+- **Antes:** [Emitir a nota fiscal de venda](/decor/fiscal/emitir-nota-fiscal-de-venda/): as notas emitidas usam os números de cada modelo e série.
+- **Depois:** [Exportar as notas para a contabilidade](/decor/fiscal/exportar-notas-para-contabilidade/): as notas do período vão para a contabilidade.

@@ -1,0 +1,61 @@
+---
+id: decor-compras-imprimir-etiqueta-do-produto
+titulo: "Imprimir a etiqueta do produto"
+resumo: "Identificar o produto que chegou."
+tipo: procedimento
+produto: [decor]
+modulo: compras
+atividade: compras
+features: [decor.compras.pedidos.item]
+perfis: [comprador, estoque]
+tags: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-11-27
+valido_desde: 1.0.0
+status: revisao
+ordem: 5
+---
+
+Identificar o produto que chegou. A etiqueta sai pronta, com o nome do cliente, o ambiente, o item e os dados da entrada. Ela é a identificação do produto até a instalação: com ela, o produto não se perde no estoque e todo mundo sabe de quem é.
+
+## Quando usar
+- Logo depois de registrar a chegada do item no pedido de compra.
+- Também quando entra um produto do cliente para conserto, por uma OS.
+- Costuma ser quem recebe o material e registra a chegada.
+
+## Antes de começar
+- É preciso uma impressora própria de etiqueta. A configuração é local, feita no computador que vai imprimir, com o suporte do sistema.
+- A chegada do item está registrada ([Registrar a chegada da nota de compra](/decor/compras/registrar-chegada/)).
+
+## Passo a passo
+
+**Para configurar a impressora (vale para o seu usuário, naquele computador)**
+
+1. Abra o pedido de compra, aba **Chegada / Validação**. Em **Entrada de NF**, clique em **Impressora**.
+
+   ![Aba Chegada / Validação, com o botão Impressora e a nota registrada](./img/imprimir-etiqueta-do-produto/01.jpg)
+
+2. Na janela **Destino da Etiqueta**, em **COMO ENVIAR**, escolha **Pelo servidor** ou **Agente local (recomendado)**.
+3. Em **DESTINO DA ETIQUETA**, escolha **Rede (TCP/IP)** e informe o **IP da impressora** e a **Porta**. Ou escolha **USB / Compartilhamento** e informe o caminho da impressora na rede.
+4. Clique em **Salvar**.
+
+   ![Janela Destino da Etiqueta](./img/imprimir-etiqueta-do-produto/02.jpg)
+
+## O que é importante
+- **A configuração é pessoal.** Vale só para o seu usuário, naquele computador e navegador.
+- **Pelo servidor ou pelo agente local.** **Pelo servidor** funciona quando o servidor do sistema alcança a impressora na rede. **Agente local** envia direto do navegador para um programa que roda na rede da impressora, e é o recomendado pela tela.
+- **O ícone de etiqueta fica na linha da nota.** Depois da chegada registrada, a linha da nota mostra um ícone de etiqueta, ao lado de editar e excluir.
+
+## Boas práticas
+- **Confira o produto antes de etiquetar.** O recebimento é físico: veja se é o produto certo, se chegou na medida certa, com a referência certa e sem avaria.
+
+## Perguntas frequentes
+- **Posso usar folha de etiquetas na impressora comum?** O recomendado é a impressora própria de etiqueta: gasta muito menos papel e imprime uma ou duas etiquetas, só as que precisa.
+- **Produto do cliente que entra para conserto também leva etiqueta?** Sim. Ao dar entrada do produto numa OS, emita a etiqueta para identificá-lo e não perder o produto.
+
+## Veja também
+
+- **Antes:** [Confirmar a chegada do material](/decor/compras/registrar-chegada/): a chegada do item está registrada.
+- **Depois:** [Acompanhar os itens da venda](/decor/orcamentos/acompanhar-itens-da-venda/): o item aparece como chegado no rastreamento do orçamento.
+- **Depois:** [Acompanhar o funil de entregas](/decor/logistica/funil-de-entregas/): o que chegou fica disponível para entrega.

@@ -17,6 +17,12 @@ status: publicado
 ordem: 2
 ---
 
+## Quando usar
+
+- Ao montar um orçamento, quando o arquiteto da venda não aparece na lista de **Profissional / Arquiteto**. O orçamento só aceita profissional já cadastrado: cadastre aqui e volte ao orçamento.
+- Quando a empresa começa a usar o sistema, os arquitetos que ela já tem costumam entrar pela migração dos dados. Depois disso, só se cadastra quem é novo.
+- Costuma ser quem está fazendo o orçamento.
+
 ## Antes de começar
 
 - Permissão necessária: **Pessoas › Criar**.
@@ -63,3 +69,13 @@ Como o campo **Profissional / Arquiteto** é obrigatório, mantenha um cadastro 
 |---|---|
 | **CNPJ inválido** | O número não confere com os dígitos verificadores. Confira o CNPJ e digite de novo. |
 | O profissional não aparece no orçamento | Confira se o papel **Profissional** está marcado no cadastro. |
+
+## Boas práticas
+
+- **Venda sem arquiteto usa o profissional "não informado".** Como o campo é obrigatório, mantenha um cadastro de profissional chamado não informado e escolha esse cadastro quando a venda não tiver arquiteto. Assim todas as vendas ficam separadas entre as que vieram de arquiteto e as que não vieram, e a medição fecha 100%.
+
+## Perguntas frequentes
+
+- **Cadastrei o arquiteto em Pessoas e ele não aparece no orçamento. Por quê?** Porque o orçamento só mostra quem está em **Cadastro › Profissionais**. Cadastre o arquiteto lá.
+- **Por que existem as duas telas?** Os cadastros vieram separados de uma versão anterior do sistema, para aproveitar os dados. A previsão é unificá-los. Até lá: cliente em **Pessoas**, arquiteto em **Profissionais**.
+- **O arquiteto não está na lista. Posso só digitar o nome no orçamento?** Não. O orçamento só aceita um profissional escolhido na lista. Cadastre antes e depois escolha.

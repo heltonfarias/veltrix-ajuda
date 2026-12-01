@@ -1,0 +1,48 @@
+---
+id: decor-estoque-cadastrar-local-de-estoque
+titulo: "Cadastrar um local de estoque"
+resumo: "Crie os locais onde o estoque fica e defina qual é o principal."
+tipo: procedimento
+produto: [decor]
+modulo: estoque
+atividade: locais
+features: [decor.estoque.locais]
+perfis: [estoque, gestor]
+tags: []
+relacionados: [decor-estoque-como-funciona-o-estoque]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 5
+---
+
+## Antes de começar
+
+- Permissão necessária: **Locais › Criar** (e **Editar** para mudar ou desativar).
+
+## Passo a passo
+
+1. Abra **Estoque › Locais** e clique em **Novo Local**.
+2. Informe o **Nome**, como "Loja Principal", "Depósito" ou "Showroom".
+3. Se quiser, escreva uma **Descrição**.
+4. Marque **Local principal** se ele for o padrão para reservas e movimentações. Aparece o aviso "Definir como principal desmarcará o local atual."
+5. Clique em **Criar**.
+
+## Para editar, desativar ou ativar
+
+- **Editar:** clique no lápis, altere e clique em **Salvar**.
+- **Desativar ou ativar:** clique no ícone da linha e confirme em `Desativar o local "..."?`.
+
+## O que é importante
+
+- **Só existe um local principal.** Marcar outro desmarca o atual.
+- **O local principal não pode ser desativado.** Escolha outro como principal antes. A mensagem é "O local principal não pode ser desativado."
+- **Local não se exclui.** Só se desativa.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Nome é obrigatório" | Preencha o nome. |
+| "Erro ao salvar local" | Tente de novo. Se persistir, avise o suporte. |

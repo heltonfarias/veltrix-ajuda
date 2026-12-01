@@ -1,0 +1,56 @@
+---
+id: decor-admin-montar-fluxo-de-pos-venda
+titulo: "Montar um fluxo de pós-venda"
+resumo: "Cadastre o modelo de tarefas, com responsável e prazo, que o sistema cria para cada tipo de produto vendido."
+tipo: procedimento
+produto: [decor]
+modulo: admin
+atividade: fluxos
+features: [decor.admin.fluxos-posvenda]
+perfis: [administrador]
+tags: []
+relacionados: [decor-fluxos-iniciar-fluxos]
+responsavel: heltonfarias
+revisado_em: 2026-11-30
+valido_desde: 1.0.0
+status: revisao
+ordem: 10
+---
+
+## Antes de começar
+
+- Permissão necessária: **Fluxos › Criar** e **Editar** (e **Excluir** para apagar). A tela mostra os botões a todos, mas o sistema recusa quem não tem a permissão.
+- Cadastre antes as **Ocorrências** de tipo P (as tarefas do fluxo) e os usuários que serão responsáveis.
+
+## Para criar o fluxo
+
+1. Abra **Administração › Fluxos P.Venda** e clique em **Novo**.
+2. Informe o **Código** (até 10 caracteres) e a **Descrição**.
+3. Em **Tipo de Produto**, informe o código do tipo (até 3 caracteres, como `ADE`). Deixe vazio para um fluxo genérico.
+4. Em **Obrigatório**, escolha **Sim** ou **Não**. Clique em **Salvar**.
+
+## Para cadastrar as tarefas
+
+1. Clique no fluxo, à esquerda.
+2. Na coluna da direita, clique em **Adicionar Tarefa**.
+3. Preencha:
+   - **Sequência**: a ordem da tarefa (1, 2, 3...).
+   - **Ocorrência (tipo P)**: o que será feito.
+   - **Dias p/ Vencer**: o prazo, contado a partir do dia em que a tarefa começa.
+   - **Responsável**: o usuário que recebe a tarefa.
+4. Clique em **Salvar**. Repita para cada etapa.
+
+## O que é importante
+
+- **O fluxo só inicia se tiver tarefas.** Senão aparece "Fluxo não possui tarefas cadastradas".
+- **Qual fluxo entra no orçamento:** os que têm o tipo de produto de algum item e os **Obrigatórios** sem tipo. Quem aprova o orçamento os inicia ([Iniciar os fluxos de pós-venda de um orçamento](/decor/fluxos/iniciar-fluxos/)).
+- **Uma tarefa de cada vez.** A primeira começa na hora. As outras esperam a anterior ser concluída.
+- **O código não muda depois de criado**, nem a sequência de uma tarefa. Para mudar, apague a tarefa e crie outra.
+- **Excluir um fluxo apaga as suas tarefas.** O sistema pede confirmação.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Código já existe" | Use outro código. |
+| "Sequência já existe neste fluxo" | Escolha um número de sequência livre. |
