@@ -28,6 +28,10 @@ one:
     nome: Produção
     descricao: Lotes, transferências entre setores e painéis de produção.
     icone: factory
+  eficiencia:
+    nome: Eficiência de funcionários
+    descricao: Apurar a eficiência, ver o mapa mensal e pagar produtividade por faixa de setor.
+    icone: trending-up
   estoque:
     nome: Estoque
     descricao: Movimentações, consultas e inventários.

@@ -1,0 +1,69 @@
+---
+id: one-eficiencia-cadastrar-faixas-por-setor
+titulo: Cadastrar as faixas de pagamento de um setor
+resumo: Definir, para cada setor, os percentuais de eficiência e o valor mensal pago em cada faixa.
+tipo: procedimento
+produto: [one]
+modulo: eficiencia
+atividade: configuracao
+features: [one.producao.eficiencia.faixas]
+perfis: [producao, gestor]
+tags: [eficiencia, faixas, setor, vigencia, pagamento]
+videos: []
+relacionados: [one-eficiencia-como-e-calculado-o-pagamento, one-eficiencia-gerar-pagamento-de-produtividade, one-eficiencia-erro-pagamento-sem-faixa]
+responsavel: heltonfarias
+revisado_em: 2026-12-11
+valido_desde: 1.0.0
+status: rascunho
+ordem: 2
+---
+
+## Antes de começar
+
+- Permissão necessária para ver a tela: **Eficiência: relatório de pagamento de produtividade (valores por funcionário e setor)**.
+- Permissão necessária para gravar: **Eficiência: cadastros de processos, processos do produto, equipamentos, cores e tipos de troca**.
+- Os valores são sempre **mensais**, mesmo que depois você peça o resultado por dia ou por semana.
+- Cada setor tem as suas faixas. Repita o procedimento para cada setor que recebe produtividade.
+
+## Passo a passo
+
+1. Acesse **Produção › Eficiência › Faixas por Setor**.
+2. Em **Setor**, escolha o setor. Se ele já tem faixas, a vigência mais recente é aberta.
+3. Em **Vigente a partir de**, informe o mês em que as faixas começam a valer.
+4. Preencha uma linha por faixa:
+   - **De (%)**: a eficiência média mínima da faixa (esse valor entra na faixa).
+   - **Até (%, exclusivo)**: o limite superior (esse valor já pertence à faixa seguinte). Deixe vazio na última faixa, para não ter limite.
+   - **Valor mensal (R$)**: quanto a faixa paga por mês cheio.
+5. Clique em **Faixa** para incluir mais linhas, ou no ícone de lixeira para remover uma.
+6. Clique em **Salvar faixas**.
+
+Exemplo de um setor:
+
+| De (%) | Até (%, exclusivo) | Valor mensal (R$) |
+|---|---|---|
+| 80 | 90 | 150 |
+| 90 | 100 | 300 |
+| 100 | (vazio) | 450 |
+
+### Reaproveitar as faixas de outro setor
+
+Em **Copiar faixas de outro setor**, escolha o setor de origem. As faixas dele são copiadas para a tela, e você ajusta os valores e clica em **Salvar faixas**. Nada é gravado até esse clique.
+
+### Mudar os valores a partir de um mês
+
+Não altere a vigência antiga. Informe um novo mês em **Vigente a partir de**, cadastre as faixas novas e salve. Os botões de **Vigências do setor** alternam entre as vigências já cadastradas. Para remover uma vigência inteira, abra-a e clique em **Excluir vigência**.
+
+## Resultado esperado
+
+As faixas passam a valer para o setor a partir do mês da vigência. O relatório **Pagamento** usa essas faixas para os funcionários do setor.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Informe ao menos uma faixa" | Preencha pelo menos uma linha com **De** e **Valor mensal**. |
+| "Preencha "De" e "Valor" de todas as faixas" | Complete ou remova a linha em branco. |
+| "Em cada faixa, "Até" deve ser maior que "De"" | Corrija o limite superior da faixa. |
+| "Faixas sobrepostas em …%" | Duas faixas cobrem o mesmo percentual. O "Até" de uma faixa deve ser no máximo o "De" da seguinte, e só a última pode ficar sem "Até". |
+| "Valores não podem ser negativos" | Informe valores e percentuais maiores ou iguais a zero. |
+| O botão **Salvar faixas** está desabilitado | A mensagem de erro aparece ao lado do botão. Corrija o que ela indica. |
