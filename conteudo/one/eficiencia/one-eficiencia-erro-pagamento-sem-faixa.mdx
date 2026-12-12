@@ -1,0 +1,32 @@
+---
+id: one-eficiencia-erro-pagamento-sem-faixa
+titulo: Pagamento aparece como "sem faixa" ou com valor zero
+resumo: Por que um funcionário ou setor sai sem valor no pagamento de produtividade e como corrigir.
+tipo: solucao
+produto: [one]
+modulo: eficiencia
+features: [one.producao.eficiencia.pagamento, one.producao.eficiencia.faixas]
+perfis: [producao, gestor]
+tags: [eficiencia, pagamento, faixas, erro, sem-faixa]
+relacionados: [one-eficiencia-cadastrar-faixas-por-setor, one-eficiencia-como-e-calculado-o-pagamento, one-eficiencia-gerar-pagamento-de-produtividade]
+responsavel: heltonfarias
+revisado_em: 2026-12-11
+status: rascunho
+---
+
+## Sintoma
+
+No relatório **Pagamento**, um funcionário ou período aparece com a marca **sem faixa** e valor R$ 0,00. No alto da tela surge um aviso como "N funcionário(s) com período sem faixa — setor(es): …".
+
+## Causa e solução
+
+| Situação | Por que acontece | Como resolver |
+|---|---|---|
+| O setor não tem faixas | Nenhuma faixa foi cadastrada para o setor, ou a vigência cadastrada começa depois do mês consultado. | Em **Faixas por Setor**, cadastre as faixas e informe, em **Vigente a partir de**, um mês igual ou anterior ao da referência. |
+| A média ficou abaixo da primeira faixa | O período não atingiu o "De" da menor faixa. | Isso é esperado: não há pagamento abaixo da primeira faixa. Se não for o desejado, cadastre uma faixa com **De** menor. |
+| O funcionário está sem setor | O cadastro do funcionário não tem setor, então não há faixas para ele. | Preencha o setor no cadastro do funcionário. |
+| A faixa certa existe, mas o valor veio proporcional | O valor da faixa é mensal e o período tem poucos dias que contam. | Confira os **Dias** da linha: o valor é o da faixa ÷ dias úteis × dias que contam. |
+
+## Quando acionar o suporte
+
+Acione o suporte se o setor tem faixas na vigência correta e mesmo assim a marca **sem faixa** continua. Envie o mês, o setor e uma captura da tela.

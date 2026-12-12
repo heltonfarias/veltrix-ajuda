@@ -1,0 +1,54 @@
+---
+id: one-eficiencia-gerar-pagamento-de-produtividade
+titulo: Gerar o pagamento de produtividade por dia, semana ou mês
+resumo: Consultar quanto cada funcionário e cada setor recebe de produtividade em um mês de referência, e exportar para Excel ou imprimir.
+tipo: procedimento
+produto: [one]
+modulo: eficiencia
+atividade: pagamento
+features: [one.producao.eficiencia.pagamento]
+perfis: [producao, gestor]
+tags: [eficiencia, pagamento, produtividade, relatorio, excel]
+videos: []
+relacionados: [one-eficiencia-como-e-calculado-o-pagamento, one-eficiencia-cadastrar-faixas-por-setor, one-eficiencia-erro-pagamento-sem-faixa]
+responsavel: heltonfarias
+revisado_em: 2026-12-11
+valido_desde: 1.0.0
+status: rascunho
+ordem: 3
+---
+
+## Antes de começar
+
+- Permissão necessária: **Eficiência: relatório de pagamento de produtividade (valores por funcionário e setor)**.
+- A **referência** (o mês) precisa estar aberta em **Produção › Eficiência › Referências**, porque os dias úteis vêm dela.
+- Os setores precisam ter as faixas cadastradas. Veja [Cadastrar as faixas de pagamento de um setor](/one/eficiencia/cadastrar-faixas-por-setor/).
+- As boletas do mês precisam estar apuradas.
+
+## Passo a passo
+
+1. Acesse **Produção › Eficiência › Pagamento**.
+2. Escolha o mês na lista de referências.
+3. Escolha como quer o resultado: **Por dia**, **Por semana** ou **Por mês**.
+4. Se quiser, filtre por **Setor** ou por **Funcionário**.
+5. Confira o total no alto da tela e navegue pelas abas:
+   - **Por funcionário**: dias contados, média do mês e valor de cada pessoa.
+   - **Detalhe por dia**, **Detalhe por semana** ou **Detalhe do mês**: uma linha por período, com a média, a faixa aplicada, o valor mensal da faixa e o valor pago.
+   - **Por setor**: quantidade de funcionários e valor de cada setor.
+6. Para levar o resultado adiante, clique em **Excel** (três planilhas: por funcionário, detalhe e por setor) ou em **Imprimir**.
+
+Na opção **Por semana**, as semanas vão de segunda a domingo e são cortadas nos limites do mês. A primeira e a última semana podem ter menos de sete dias.
+
+## Resultado esperado
+
+O sistema mostra o valor de cada funcionário e o total geral. O valor do mês é a soma das linhas do período escolhido. Escolhendo **Por dia**, **Por semana** ou **Por mês**, o total pode mudar, porque cada período usa a faixa da sua própria média. Veja o exemplo em [Como é calculado o pagamento de produtividade](/one/eficiencia/como-e-calculado-o-pagamento/).
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| Aparece a marca **sem faixa** | Veja [Pagamento aparece como "sem faixa"](/one/eficiencia/erro-pagamento-sem-faixa/). |
+| "Nenhuma apuração no mês para o filtro" | Não há dias apurados na referência para esse setor ou funcionário. Confira a **Apuração** e o **Mapa de Eficiência**. |
+| "Nenhuma referência aberta" | Abra o mês em **Referências**. |
+| "Referência inválida (use MMAAAA)" | Escolha o mês na lista, sem digitar a referência. |
+| Um funcionário não aparece | Ele não tem nenhum dia que conte no mês (sem apuração, ou só bloqueios que não entram na média). |

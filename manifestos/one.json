@@ -99,7 +99,6 @@
       "titulo": "Bancos",
       "modulo": "cadastros",
       "area": "Financeiro",
-      "submenu": "Tabelas",
       "contexto": "interno",
       "permissoes": [
         "cadastros:ver"
@@ -107,6 +106,30 @@
       "arquivos": [
         "packages/backend/src/modules/cadastros/",
         "packages/frontend/src/pages/cadastros/Bancos.tsx"
+      ]
+    },
+    {
+      "id": "one.cadastros.bancos.item",
+      "rota": "/cadastros/bancos/:codbanco",
+      "titulo": "Bancos › detalhe",
+      "modulo": "cadastros",
+      "area": "Financeiro",
+      "contexto": "interno",
+      "permissoes": [],
+      "arquivos": [
+        "packages/frontend/src/pages/cadastros/BancoForm.tsx"
+      ]
+    },
+    {
+      "id": "one.cadastros.bancos.novo",
+      "rota": "/cadastros/bancos/novo",
+      "titulo": "Bancos › novo",
+      "modulo": "cadastros",
+      "area": "Financeiro",
+      "contexto": "interno",
+      "permissoes": [],
+      "arquivos": [
+        "packages/frontend/src/pages/cadastros/BancoForm.tsx"
       ]
     },
     {
@@ -675,6 +698,124 @@
       ]
     },
     {
+      "id": "one.compras.entradas.item.item.editar",
+      "rota": "/compras/entradas/:fornecedor/:nnumnf/editar",
+      "titulo": "Entrada de Notas › detalhe › detalhe › edição",
+      "modulo": "entradas",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "entradas:editar"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/entradas/",
+        "packages/frontend/src/pages/compras/EditarEntrada.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.entradas.relatorio",
+      "rota": "/compras/entradas/relatorio",
+      "titulo": "Relatório de Entradas",
+      "modulo": "entradas",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "entradas:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/entradas/",
+        "packages/frontend/src/pages/compras/RelatorioItensEntrada.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.pedidos",
+      "rota": "/compras/pedidos",
+      "titulo": "Pedidos de Compra",
+      "modulo": "pedidos_compra",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "pedidos_compra:ver"
+      ],
+      "arquivos": [
+        "packages/frontend/src/pages/compras/PedidosCompraList.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.pedidos.item",
+      "rota": "/compras/pedidos/:numero",
+      "titulo": "Pedidos de Compra › detalhe",
+      "modulo": "pedidos_compra",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "pedidos_compra:ver"
+      ],
+      "arquivos": [
+        "packages/frontend/src/pages/compras/PedidoCompraForm.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.requisicoes",
+      "rota": "/compras/requisicoes",
+      "titulo": "Requisições",
+      "modulo": "requisicoes",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "requisicoes:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/requisicoes/",
+        "packages/frontend/src/pages/compras/RequisicoesList.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.requisicoes.item",
+      "rota": "/compras/requisicoes/:numero",
+      "titulo": "Requisições › detalhe",
+      "modulo": "requisicoes",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "requisicoes:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/requisicoes/",
+        "packages/frontend/src/pages/compras/RequisicaoForm.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.solicitacoes",
+      "rota": "/compras/solicitacoes",
+      "titulo": "Solicitações",
+      "modulo": "solicitacoes",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "solicitacoes:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/solicitacoes/",
+        "packages/frontend/src/pages/compras/SolicitacoesList.tsx"
+      ]
+    },
+    {
+      "id": "one.compras.solicitacoes.item",
+      "rota": "/compras/solicitacoes/:ccontrole",
+      "titulo": "Solicitações › detalhe",
+      "modulo": "solicitacoes",
+      "area": "Compras",
+      "contexto": "interno",
+      "permissoes": [
+        "solicitacoes:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/solicitacoes/",
+        "packages/frontend/src/pages/compras/SolicitacaoForm.tsx"
+      ]
+    },
+    {
       "id": "one.config.empresa",
       "rota": "/config/empresa",
       "titulo": "Empresa",
@@ -686,6 +827,17 @@
       ],
       "arquivos": [
         "packages/frontend/src/pages/config/Empresa.tsx"
+      ]
+    },
+    {
+      "id": "one.cotacao.item",
+      "rota": "/cotacao/:token",
+      "titulo": "CotacaoFornecedor",
+      "modulo": "cotacao",
+      "contexto": "publico",
+      "permissoes": [],
+      "arquivos": [
+        "packages/frontend/src/pages/pub/CotacaoFornecedor.tsx"
       ]
     },
     {
@@ -791,7 +943,7 @@
     {
       "id": "one.financeiro.bancos",
       "rota": "/financeiro/bancos",
-      "titulo": "Bancos",
+      "titulo": "Saldos",
       "modulo": "financeiro",
       "area": "Financeiro",
       "contexto": "interno",
@@ -998,6 +1150,36 @@
       "arquivos": [
         "packages/backend/src/modules/fiscal/",
         "packages/frontend/src/pages/fiscal/FiscalMonitor.tsx"
+      ]
+    },
+    {
+      "id": "one.fiscal.devolucoes",
+      "rota": "/fiscal/devolucoes",
+      "titulo": "Devoluções",
+      "modulo": "fiscal",
+      "area": "Fiscal",
+      "contexto": "interno",
+      "permissoes": [
+        "fiscal:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/fiscal/",
+        "packages/frontend/src/pages/fiscal/Devolucoes.tsx"
+      ]
+    },
+    {
+      "id": "one.fiscal.devolucoes.nova",
+      "rota": "/fiscal/devolucoes/nova",
+      "titulo": "Devoluções › nova",
+      "modulo": "fiscal",
+      "area": "Fiscal",
+      "contexto": "interno",
+      "permissoes": [
+        "fiscal:emitir"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/fiscal/",
+        "packages/frontend/src/pages/fiscal/NovaDevolucao.tsx"
       ]
     },
     {
@@ -1308,6 +1490,22 @@
       ]
     },
     {
+      "id": "one.pedidos.volumetria",
+      "rota": "/pedidos/volumetria",
+      "titulo": "Volumetria (Separados/Faturados)",
+      "modulo": "pedidos",
+      "area": "Comercial",
+      "submenu": "Relatórios",
+      "contexto": "interno",
+      "permissoes": [
+        "pedidos:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/pedidos/",
+        "packages/frontend/src/pages/pedidos/RelatorioVolumetria.tsx"
+      ]
+    },
+    {
       "id": "one.producao.carencias",
       "rota": "/producao/carencias",
       "titulo": "Carências",
@@ -1353,6 +1551,214 @@
       "arquivos": [
         "packages/backend/src/modules/producao/",
         "packages/frontend/src/pages/producao/DemandasProducao.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.apuracao",
+      "rota": "/producao/eficiencia/apuracao",
+      "titulo": "Apuração",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Apuracao.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.bloqueios",
+      "rota": "/producao/eficiencia/bloqueios",
+      "titulo": "Bloqueios",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Bloqueios.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.boletas",
+      "rota": "/producao/eficiencia/boletas",
+      "titulo": "Boletas",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Boletas.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.consultas",
+      "rota": "/producao/eficiencia/consultas",
+      "titulo": "Consultas",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Consultas.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.equipamentos",
+      "rota": "/producao/eficiencia/equipamentos",
+      "titulo": "Equipamentos",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/cadastros/Equipamentos.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.faixas",
+      "rota": "/producao/eficiencia/faixas",
+      "titulo": "Faixas por Setor",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:pagamento"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Faixas.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.mapa",
+      "rota": "/producao/eficiencia/mapa",
+      "titulo": "Mapa de Eficiência",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Mapa.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.pagamento",
+      "rota": "/producao/eficiencia/pagamento",
+      "titulo": "Pagamento",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:pagamento"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Pagamento.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.processos",
+      "rota": "/producao/eficiencia/processos",
+      "titulo": "Processos",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/cadastros/Processos.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.processos-produto",
+      "rota": "/producao/eficiencia/processos-produto",
+      "titulo": "Processos do Produto",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/cadastros/ProcessosProduto.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.referencias",
+      "rota": "/producao/eficiencia/referencias",
+      "titulo": "Referências",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/Referencias.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.tipos-equipamento",
+      "rota": "/producao/eficiencia/tipos-equipamento",
+      "titulo": "Tipos de Equipamento",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/cadastros/TiposEquipamento.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.eficiencia.tipos-troca",
+      "rota": "/producao/eficiencia/tipos-troca",
+      "titulo": "Tipos de Troca",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/cadastros/TiposTroca.tsx"
       ]
     },
     {
@@ -1424,6 +1830,22 @@
       "arquivos": [
         "packages/backend/src/modules/producao/",
         "packages/frontend/src/pages/producao/PainelEstrategicoProducao.tsx"
+      ]
+    },
+    {
+      "id": "one.producao.relatorios.faccao",
+      "rota": "/producao/relatorios/faccao",
+      "titulo": "Produção Externa (Facções)",
+      "modulo": "producao",
+      "area": "Produção",
+      "submenu": "Controle de Produção",
+      "contexto": "interno",
+      "permissoes": [
+        "producao:relatorios"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/producao/",
+        "packages/frontend/src/pages/producao/RelatorioFaccao.tsx"
       ]
     },
     {

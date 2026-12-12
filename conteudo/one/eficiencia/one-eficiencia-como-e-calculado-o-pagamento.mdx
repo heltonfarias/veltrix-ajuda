@@ -1,0 +1,53 @@
+---
+id: one-eficiencia-como-e-calculado-o-pagamento
+titulo: Como é calculado o pagamento de produtividade
+resumo: Cada setor tem faixas de eficiência média com um valor mensal; o sistema aplica a faixa do setor e proporciona o valor por dia, semana ou mês.
+tipo: conceito
+produto: [one]
+modulo: eficiencia
+atividade: entender
+features: [one.producao.eficiencia.pagamento, one.producao.eficiencia.faixas]
+perfis: [producao, gestor]
+tags: [eficiencia, pagamento, produtividade, faixas, setor]
+relacionados: [one-eficiencia-cadastrar-faixas-por-setor, one-eficiencia-gerar-pagamento-de-produtividade, one-eficiencia-erro-pagamento-sem-faixa]
+responsavel: heltonfarias
+revisado_em: 2026-12-11
+valido_desde: 1.0.0
+status: rascunho
+ordem: 1
+---
+
+## O que é
+
+O **pagamento de produtividade** transforma a eficiência apurada de cada funcionário em dinheiro. Cada **setor** tem as suas **faixas**: uma faixa diz que, para uma eficiência média entre dois percentuais, o funcionário recebe determinado **valor mensal**.
+
+## Como o valor é definido
+
+1. **Faixa do setor:** vale sempre a faixa do setor do funcionário. Um setor nunca usa as faixas de outro.
+2. **Média do período:** o sistema calcula a média de eficiência do período escolhido (o dia, a semana ou o mês) e procura a faixa em que ela cai. O limite "De" entra na faixa e o limite "Até" não entra: com as faixas 80 a 90 e 90 a 100, uma média de 90% cai na segunda.
+3. **Proporção por dias úteis:** o valor da faixa é mensal. O valor pago é o da faixa, dividido pelos **dias úteis da referência** e multiplicado pelos **dias que contam** no período. O resultado nunca passa do valor cheio da faixa.
+
+### Exemplo
+
+Faixa de **90% até 100%** (exclusive) paga **R$ 300,00** por mês. A referência tem **20 dias úteis**.
+
+| Resultado por | Dias que contam | Cálculo | Valor |
+|---|---|---|---|
+| Dia | 1 | 300 ÷ 20 × 1 | R$ 15,00 |
+| Semana | 5 | 300 ÷ 20 × 5 | R$ 75,00 |
+| Mês | 20 | 300 ÷ 20 × 20 | R$ 300,00 |
+
+Cada dia, cada semana e cada mês usa **a faixa da sua própria média**. Uma semana boa pode cair numa faixa maior do que a média do mês.
+
+## Quais dias contam
+
+São os mesmos dias que entram na média do **Mapa de Eficiência**. Dia sem apuração não conta. Dia bloqueado só conta quando o motivo do bloqueio entra na média, como falta, atraso e atestado.
+
+## Vigência das faixas
+
+Cada conjunto de faixas tem uma **vigência**, o mês a partir do qual vale. Para calcular uma referência, o sistema usa a vigência mais recente que não seja posterior a ela. Assim, um reajuste vale só dali em diante e os meses antigos continuam com os valores da época.
+
+## Como afeta o seu trabalho
+
+- **Pagamento:** o relatório mostra o valor por funcionário, por setor e o total, para conferir antes de lançar na folha.
+- **Sem lançamento automático:** o relatório é uma consulta. Ele não gera lançamento financeiro nem altera a apuração.
