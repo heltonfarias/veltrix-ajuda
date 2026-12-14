@@ -58,6 +58,10 @@ varejo:
     nome: Fiscal
     descricao: Regras de CFOP, CST e ICMS da nota fiscal e preparação para IBS e CBS.
     icone: file-text
+  devolucoes:
+    nome: Devoluções
+    descricao: Devolver produtos de uma ou mais vendas, gerar o crédito do cliente e a NF-e de devolução.
+    icone: rotate-ccw
 
 decor:
   orcamentos:

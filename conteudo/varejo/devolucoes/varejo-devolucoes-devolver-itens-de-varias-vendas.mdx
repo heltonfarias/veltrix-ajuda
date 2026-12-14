@@ -1,0 +1,68 @@
+---
+id: varejo-devolucoes-devolver-itens-de-varias-vendas
+titulo: Devolver itens de mais de uma venda na mesma devolução
+resumo: Como incluir, em uma única devolução, produtos que o cliente comprou em vendas diferentes, cada um ligado à venda de origem.
+tipo: procedimento
+produto: [varejo]
+modulo: devolucoes
+atividade: devolver
+features: [varejo.vendas.devolucoes]
+perfis: [caixa, gestor]
+tags: [devolucao, outra-venda, venda-de-origem, nf-e, credito]
+relacionados: [varejo-pdv-faq-cancelar-venda-finalizada]
+responsavel: heltonfarias
+revisado_em: 2026-12-14
+valido_desde: 1.0.0
+status: rascunho
+---
+
+Uma devolução pode reunir produtos de várias vendas. Cada item fica ligado à **venda de origem** dele, e a NF-e de devolução referencia a nota de cada uma dessas vendas.
+
+## Antes de começar
+
+- Permissão necessária: **Devoluções de Venda › Criar** (quem pode cancelar venda no PDV também pode).
+- Só vendas **finalizadas** e **não canceladas** podem ser devolvidas.
+- Tenha em mãos o número das vendas ou o código de barras dos produtos.
+
+## Passo a passo
+
+1. Acesse **PDV › Devoluções** e abra uma **Nova devolução** (pelo número da venda original ou pelo cliente). Clique em **Iniciar devolução**.
+2. Devolva os itens da primeira venda. Se a devolução foi aberta por uma venda, a tabela dela já aparece: informe a quantidade e clique em **Devolver** em cada linha.
+3. Para incluir itens de **outra venda**, escolha um dos dois caminhos.
+
+### Caminho A: pelo número da venda
+
+1. No campo **Itens de outra venda** (se a devolução ainda não tem venda, o rótulo é **Itens de uma venda**), digite o número da venda em **Nº da venda**.
+2. Clique em **Ver itens** ou aperte Enter.
+3. Na lista que abrir, informe a quantidade de cada item e clique em **Devolver**.
+4. Repita com outro número de venda para incluir mais uma, e assim por diante. **Fechar** esconde a lista da venda consultada.
+
+### Caminho B: pelo código de barras do produto
+
+1. Digite ou leia o código de barras do produto.
+2. Clique em **Buscar nas vendas**. A lista mostra as vendas que têm esse produto com saldo para devolver, com data, cliente, quantidade disponível, valor pago e a situação da nota.
+3. Informe a quantidade e clique em **Devolver** na linha da venda desejada.
+4. Se a compra não é do cliente da devolução, marque **Incluir vendas de outros clientes**.
+
+Se você clicar em **Devolver** direto no código de barras, o sistema usa as compras do cliente, da mais antiga para a mais nova. Se o produto não estiver nelas, a busca abre sozinha para você escolher a venda.
+
+4. Confira a tabela de itens da devolução: a coluna da venda mostra `#número` de cada item.
+5. Quando todos os itens tiverem venda de origem, clique em **Fechar devolução e gerar crédito**.
+
+## Resultado esperado
+
+O estoque volta, o cliente recebe o crédito e a NF-e de devolução é gerada referenciando a nota de **cada** venda de origem. As vendas de origem não são alteradas.
+
+Se uma venda não tem nota autorizada, a lista de notas de origem permite informar a **chave da nota original** manualmente; ela aparece como "chave informada".
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| Selo **sem origem** no item | Remova o item e adicione de novo escolhendo a venda (Caminho A ou B). O botão de fechar fica bloqueado até não haver item sem origem. |
+| "Há item sem venda de origem. Remova-o ou adicione-o de novo escolhendo a venda." | Mesma solução do item acima. |
+| "A venda #N já é a desta devolução: use a tabela acima." | Os itens dessa venda já estão na tabela principal; use o botão **Devolver** dela. |
+| "O produto X não consta na venda #N." | Use **Buscar nas vendas** para achar a venda onde o produto foi vendido. |
+| "Venda cancelada não pode ser devolvida." | Escolha outra venda. |
+| "Só vendas finalizadas podem ser devolvidas." | Finalize a venda antes ou escolha outra. |
+| "Nenhuma venda com saldo para devolver" | O produto já foi devolvido por completo. Marque **Incluir vendas de outros clientes** para procurar em outras vendas. |
