@@ -1213,6 +1213,22 @@
       ]
     },
     {
+      "id": "one.fiscal.regras-ibscbs",
+      "rota": "/fiscal/regras-ibscbs",
+      "titulo": "Regras IBS/CBS",
+      "modulo": "cadastros",
+      "area": "Fiscal",
+      "submenu": "Cadastros",
+      "contexto": "interno",
+      "permissoes": [
+        "cadastros:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/cadastros/",
+        "packages/frontend/src/pages/fiscal/RegrasIbsCbs.tsx"
+      ]
+    },
+    {
       "id": "one.ia.chat",
       "rota": "/ia/chat",
       "titulo": "Chat IA / ERP",
@@ -1321,6 +1337,22 @@
       "arquivos": [
         "packages/backend/src/modules/pedidos/",
         "packages/frontend/src/pages/pedidos/DashboardComercial.tsx"
+      ]
+    },
+    {
+      "id": "one.pedidos.excedente-aprovados",
+      "rota": "/pedidos/excedente-aprovados",
+      "titulo": "Excedente dos Aprovados",
+      "modulo": "pedidos",
+      "area": "Comercial",
+      "submenu": "Relatórios",
+      "contexto": "interno",
+      "permissoes": [
+        "pedidos:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/pedidos/",
+        "packages/frontend/src/pages/pedidos/RelatorioExcedenteAprovados.tsx"
       ]
     },
     {
