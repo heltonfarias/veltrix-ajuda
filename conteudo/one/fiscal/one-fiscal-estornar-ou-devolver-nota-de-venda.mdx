@@ -1,0 +1,76 @@
+---
+id: one-fiscal-estornar-ou-devolver-nota-de-venda
+titulo: Estornar ou devolver uma nota de venda (total ou parcial)
+resumo: Cancelar uma NF-e de venda dentro do prazo da SEFAZ ou registrar a devolução do cliente, de todos os itens ou só de parte deles, pela nota espelho.
+tipo: procedimento
+produto: [one]
+modulo: fiscal
+atividade: devolucao
+features: [one.fiscal]
+perfis: [faturista, gestor]
+tags: [estorno, devolucao, devolucao-parcial, nota-espelho, cancelamento, nfe]
+videos: []
+relacionados: []
+responsavel: heltonfarias
+revisado_em: 2026-12-18
+valido_desde: 1.0.0
+status: rascunho
+---
+
+## Antes de começar
+
+- Permissão necessária: **Cancelar notas fiscais e inutilizar numeração**.
+- A nota precisa estar **Autorizada** na SEFAZ.
+- Para a devolução por nota espelho, é preciso ter cadastrada uma operação de devolução de entrada (classe Devolução, movimento Entrada, NF-e) com CFOP 1202 ou 2202, em **Fiscal › Cadastros › Operações**.
+
+## Cancelar ou devolver: qual caminho usar
+
+| Situação | O que o sistema oferece |
+|---|---|
+| Até 24 horas depois da autorização, sem devolução anterior | **Cancelar a nota inteira na SEFAZ** ou **Devolver itens (nota espelho)** |
+| Depois de 24 horas | Só a devolução por **nota espelho**, de todos os itens ou de parte deles |
+| A nota já tem uma devolução | Só a devolução do **saldo** que ainda não voltou |
+
+- **Cancelar** anula a nota inteira. O estoque baixado pelo pedido volta, as duplicatas em aberto são revertidas e o pedido volta para a situação anterior ao faturamento.
+- **Devolver por nota espelho** mantém a nota de venda válida. Gera uma nota de entrada (finalidade devolução) que referencia a nota original, só com os itens e as quantidades que o cliente devolveu.
+
+## Passo a passo
+
+1. Acesse **Fiscal › Monitor Fiscal**.
+2. Localize a nota e clique em **Estornar**. O sistema confere a hora da autorização e mostra o caminho possível.
+3. Dentro do prazo, escolha uma das opções:
+   - **Cancelar a nota inteira na SEFAZ**: siga para o passo 6.
+   - **Devolver itens (nota espelho)**: siga para o passo 4.
+4. Na tabela **Itens a devolver**, cada item mostra a quantidade **Vendido**, o que já foi **Devolvido** e o **Saldo**. A coluna **Devolver** já vem com o saldo inteiro preenchido:
+   - para uma devolução parcial, diminua a quantidade ou apague o campo dos itens que não voltaram;
+   - **Devolver tudo** preenche de novo o saldo de todos os itens;
+   - **Limpar** apaga todas as quantidades.
+
+   Embaixo da tabela aparecem quantos itens vão na nota, se a devolução é total ou parcial e o **Total estimado (bruto)**.
+5. Confira a **Operação da nota espelho**. O sistema sugere a que tem o CFOP correspondente ao da venda.
+6. Informe o **Motivo**, com no mínimo 15 caracteres. No cancelamento, ele vai como justificativa para a SEFAZ. Na nota espelho, vai nas informações adicionais.
+7. Clique em **Confirmar estorno**, **Gerar nota espelho** ou **Gerar devolução parcial**. O nome do botão muda conforme a opção.
+8. Na nota espelho, volte ao **Monitor Fiscal** e emita a nota gerada, que fica em **Rascunho**.
+
+Se o cliente devolver mais itens depois, repita o procedimento na mesma nota de venda. A tela mostra só o saldo que ainda não foi devolvido.
+
+## Resultado esperado
+
+- **Cancelamento:** a nota fica **Cancelada**. O estoque e o financeiro do pedido são revertidos.
+- **Nota espelho:** é criada uma nota de entrada em **Rascunho**, com os itens e as quantidades escolhidos e o CFOP invertido (por exemplo, 5102 vira 1202). Os valores de cada item, o desconto e os impostos são proporcionais à quantidade devolvida.
+  - O estoque dos itens devolvidos volta na hora, mas só o que o pedido de fato baixou.
+  - **As duplicatas não mudam.** Combine com o financeiro o acerto do valor devolvido.
+  - Se a nota espelho for cancelada, denegada ou excluída, o estoque sai de novo e o saldo volta a ficar disponível para devolução.
+
+## Se algo der errado
+
+| Mensagem ou sintoma | O que fazer |
+|---|---|
+| "Esta nota já foi devolvida por inteiro (nota espelho nº …)." | Todos os itens já voltaram. Confira a nota espelho indicada no Monitor Fiscal. |
+| "O pedido … tem … duplicata(s) já paga(s): estorne os recebimentos no Contas a Receber antes de cancelar a nota." | O cancelamento fica bloqueado, mas a devolução por nota espelho continua disponível. Para cancelar, estorne antes os recebimentos em **Financeiro › Contas a Receber**. |
+| "Item …: a quantidade (…) passa do saldo a devolver (…)." | Informe no máximo o **Saldo** do item. Outra devolução da mesma nota pode ter sido feita enquanto a tela estava aberta: feche e abra **Estornar** de novo. |
+| "Item …: produto acabado só aceita quantidade inteira no estoque" | Devolva uma quantidade inteira desse item. |
+| "Nenhuma operação de devolução de entrada (classe Devolução, movimento Entrada, NF-e) cadastrada. …" | Cadastre a operação em **Fiscal › Cadastros › Operações**, com CFOP 1202 ou 2202. |
+| "O CFOP … do item … não tem correspondente de devolução (ICMS-ST e CFOPs fora da família de venda não são feitos aqui). …" | Emita a nota de entrada pela **Nota Fiscal** manual. |
+| "A nota tem IPI destacado: a devolução com IPI exige o grupo de IPI devolvido e não é feita aqui. …" | Emita a nota de entrada pela **Nota Fiscal** manual. |
+| "A nota espelho pelo Veltrix está disponível só para emitente do Regime Normal (CRT 3)." | A empresa não é do Regime Normal: faça a devolução pela **Nota Fiscal** manual. |

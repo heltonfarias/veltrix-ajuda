@@ -1730,6 +1730,22 @@
       ]
     },
     {
+      "id": "one.producao.eficiencia.referencias.item",
+      "rota": "/producao/eficiencia/referencias/:mesano",
+      "titulo": "Referências › detalhe",
+      "modulo": "eficiencia",
+      "area": "Produção",
+      "submenu": "Eficiência",
+      "contexto": "interno",
+      "permissoes": [
+        "eficiencia:ver"
+      ],
+      "arquivos": [
+        "packages/backend/src/modules/eficiencia/",
+        "packages/frontend/src/pages/producao/eficiencia/ReferenciaLancamentos.tsx"
+      ]
+    },
+    {
       "id": "one.producao.eficiencia.tipos-equipamento",
       "rota": "/producao/eficiencia/tipos-equipamento",
       "titulo": "Tipos de Equipamento",
