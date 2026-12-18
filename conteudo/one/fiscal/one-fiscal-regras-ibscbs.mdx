@@ -1,0 +1,69 @@
+---
+id: one-fiscal-regras-ibscbs
+titulo: Cadastrar regras de IBS/CBS (Reforma Tributária)
+resumo: Definir CST, classificação tributária e alíquotas de IBS e CBS por NCM, UF de destino, operação e regime, com a Operação fiscal como padrão quando nenhuma regra se aplica.
+tipo: procedimento
+produto: [one]
+modulo: fiscal
+atividade: cadastro
+features: [one.fiscal.regras-ibscbs]
+perfis: [faturista, gestor]
+tags: [ibs, cbs, reforma-tributaria, regra-fiscal, danfe, nfe]
+videos: []
+relacionados: [one-fiscal-estornar-ou-devolver-nota-de-venda]
+responsavel: heltonfarias
+revisado_em: 2026-12-18
+valido_desde: 1.0.0
+status: rascunho
+---
+
+## Antes de começar
+
+- Permissões: **ver** para consultar e simular; **criar**, **editar** e **excluir** do cadastro de Cadastros para alterar regras.
+- O IBS/CBS só é calculado para empresa em **Regime Normal**. Simples Nacional e MEI não têm IBS/CBS na nota.
+- Sem nenhuma regra, a nota usa o que está configurado na **Operação** (CST, classificação tributária, alíquotas e redução). Cadastre regras só para as exceções.
+
+## Como o sistema escolhe a regra
+
+Para cada item da nota, o sistema procura a regra ativa e vigente que mais se parece com o item. Filtro em branco vale para qualquer valor. Quanto mais específica a regra, maior a prioridade:
+
+| Filtro | Peso |
+|---|---|
+| NCM (prefixo) | maior, e mais ainda quanto mais dígitos |
+| UF de destino | alto |
+| Operação | médio |
+| Regime | baixo |
+
+Em empate vence a regra de **menor prioridade** e, persistindo, a mais antiga. Se nenhuma regra se aplica, vale a Operação.
+
+Campos de alíquota em branco na regra **herdam da Operação**. A redução informada na regra vale para IBS e CBS.
+
+## Passo a passo
+
+1. Acesse **Fiscal › Cadastros › Regras IBS/CBS**.
+2. Preencha os filtros que a regra deve ter (regime, operação, UF de destino, prefixo do NCM). Deixe em **Qualquer** o que não importa.
+3. Informe o **CST** (3 dígitos) e a **cClassTrib** (6 dígitos), conforme a tabela oficial da Nota Técnica.
+4. Informe as alíquotas de **CBS**, **IBS UF** e **IBS Município** e, se houver, a **Redução %**.
+5. Defina a **Vigência** (de/até) e a **Prioridade**, se precisar.
+6. Clique em **Adicionar**.
+
+Não é possível ter duas regras ativas com os mesmos filtros, vigência e prioridade.
+
+## Conferir antes de emitir
+
+Use o **Simulador** da própria tela: escolha regime, operação, UF e NCM e clique em **Simular**. O sistema mostra se a decisão vem de uma regra ou da Operação, com CST, alíquotas e redução.
+
+## O que muda na nota
+
+- A regra vale para notas **novas**. Notas já faturadas não mudam, mesmo se a regra for alterada ou excluída.
+- O XML passa a levar o IBS Município quando a regra informa essa alíquota.
+- No DANFE de nota com IBS/CBS, cada item mostra bases, alíquotas e valores de ICMS, CBS, IBS UF, IBS Município, IPI e IS. O total tem o bloco **Total do IBS / CBS / IS** e o cabeçalho ganha o campo **Tipo de regime de apuração do IBS e da CBS**, que sai em branco enquanto a Nota Técnica não definir o código.
+- O Imposto Seletivo sai sempre com 0,00.
+
+## Problemas comuns
+
+| Mensagem ou situação | O que fazer |
+|---|---|
+| "CST do IBS/CBS deve ter 3 dígitos" | Informe só números, 3 para o CST e 6 para a cClassTrib. |
+| "Já existe a regra #N ativa com os mesmos filtros" | Edite a regra existente ou mude a prioridade ou a vigência. |
+| A nota saiu sem IBS/CBS | Nenhuma regra casou e a Operação não tem CST de IBS/CBS, ou a empresa não é Regime Normal. Teste no Simulador. |
